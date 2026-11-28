@@ -5,6 +5,13 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_107
 
+- The drop zeta draft, Draft (19): its Lean section adds the entropy step in integers,
+  (a+b)^(a+b) <= (a+b+1) binom(a+b, a) a^a b^b, so S(k) from below in integers
+  (`TNoDropLower`: `pow_le_succ_mul_choose`, `pow_le_mul_noDropCount`), and the parity map on all of
+  Z_2, in residues: a bijection that keeps every level mod 2^k (`TParityZ2`:
+  `toZModPow_parityZ2_eq_iff`, `parityZ2_bijective`, `toZModPow_parityZ2_natCast`).
+- Paper 2: at the width identity, its name in the literature, the coefficient stopping time
+  conjecture (Lagarias 1985).
 - The drop zeta draft, Draft (18): Theorem thm:nodrop's lower bound now by blocks (a run of ones, then
   blocks of a+b letters with a ones each, never drop; a mass spread evenly over them and the mass
   distribution principle); Eggleston's sets as Remark rem:eggleston.

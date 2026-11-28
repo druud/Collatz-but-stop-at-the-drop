@@ -25,9 +25,9 @@
   \indexspace
 
   \item OEIS
-    \subitem \hyperlink {cite.OEIS_A100982}{A100982}, 2, 10, 11, 33, 35
-    \subitem \hyperlink {cite.OEIS_A122442}{A122442}, 3, 6, 10, 35
-    \subitem \hyperlink {cite.OEIS_A402443}{A402443}, 2, 5, 6, 35
+    \subitem \hyperlink {cite.OEIS_A100982}{A100982}, 2, 10, 11, 34, 36
+    \subitem \hyperlink {cite.OEIS_A122442}{A122442}, 3, 6, 10, 36
+    \subitem \hyperlink {cite.OEIS_A402443}{A402443}, 2, 5, 6, 36
   \item \termlink{order}{Order $n$}, \textbf{6}
 
   \indexspace
