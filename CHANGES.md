@@ -5,6 +5,9 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_107
 
+- The drop zeta draft, Draft (18): Theorem thm:nodrop's lower bound now by blocks (a run of ones, then
+  blocks of a+b letters with a ones each, never drop; a mass spread evenly over them and the mass
+  distribution principle); Eggleston's sets as Remark rem:eggleston.
 - The drop zeta draft, Draft (17): its Lean section adds the exact count of the words that never
   drop by the drop words, S(k) + sum over p2(m) <= k of N(m) 2^(k - p2(m)) = 2^k
   (`TNoDropLower`: `firstDropCount_eq`, `noDropCount_add_sum_admSet`).
