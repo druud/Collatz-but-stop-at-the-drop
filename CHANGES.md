@@ -3,8 +3,11 @@
 The changes to this repository since its first public release, newest
 first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
-## After R_107
+## R_108 (29 November 2026)
 
+- The drop zeta draft, Draft (19), its Lean section also: the counts for any multiplier q, both
+  bounds for the levels q^o/2^j (`TNoDropQ`: `noDropCountQ_mul_le`, `choose_pow_le_noDropCountQ`,
+  `pow_le_mul_noDropCountQ`), for Remark rem:nodropq.
 - The drop zeta draft, Draft (19): its Lean section adds the entropy step in integers,
   (a+b)^(a+b) <= (a+b+1) binom(a+b, a) a^a b^b, so S(k) from below in integers
   (`TNoDropLower`: `pow_le_succ_mul_choose`, `pow_le_mul_noDropCount`), and the parity map on all of
