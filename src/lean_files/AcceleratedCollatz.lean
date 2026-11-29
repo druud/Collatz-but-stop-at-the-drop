@@ -98,7 +98,9 @@ import AcceleratedCollatz.TMarkerTree
 import AcceleratedCollatz.Zeta.TMassShareQ
 import AcceleratedCollatz.Zeta.TNoDropCount
 import AcceleratedCollatz.Zeta.TNoDropLower
+import AcceleratedCollatz.Zeta.TNoDropQ
 import AcceleratedCollatz.Zeta.TParityIsometry
+import AcceleratedCollatz.Zeta.TParityZ2
 import AcceleratedCollatz.TMersenne
 import AcceleratedCollatz.TMerge
 import AcceleratedCollatz.TMod4

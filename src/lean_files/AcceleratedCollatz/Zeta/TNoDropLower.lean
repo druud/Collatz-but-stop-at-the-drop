@@ -17,6 +17,12 @@ import AcceleratedCollatz.TAdmSet
   When a + b grows with a/(a+b) falling to p = 1/log2 3, C(a+b, a)^(1/(a+b)) tends to 2^H(p),
   the value of the upper bound: H(p) is the exact growth rate of S(k), both ways in integers
   (S(k) grows with k, `noDropCount_le_succ`).
+  The entropy step in integers (C202): the term at i = a is the largest of
+  (a+b)^(a+b) = Σ_i C(a+b, i) a^i b^(a+b-i) (`binTerm_le`), so
+  (a+b)^(a+b) ≤ (a+b+1) C(a+b, a) a^a b^b (`pow_le_succ_mul_choose`), and
+  (a+b)^((a+b) m) ≤ ((a+b+1) a^a b^b)^m S(t + (a+b) m) (`pow_le_mul_noDropCount`), the mirror of
+  `noDropCount_mul_le`. The first drops are the drop words (C201): S(k) + Σ_{p2(m) ≤ k} N(m)
+  2^(k - p2(m)) = 2^k (`noDropCount_add_sum_admSet`).
   The words form a product set, block by block, so the same construction is a self-similar subset
   of E of dimension log2 C(a+b, a)/(a+b) (not formalized).
 -/
@@ -300,5 +306,100 @@ theorem noDropCount_add_sum_admSet (k : ℕ) :
 
 /-- Small values of the drop-word form: S(5) = 2^5 - N(0) 2^4 - N(1) 2^3 - N(2) 2^1 - N(3) 2^0. -/
 example : noDropCount 5 = 4 := by decide
+
+/-! The entropy step in integers (C202): the largest binomial term, and S(k) from below. -/
+
+/-- The terms of `(a+b)^(a+b) = Σ_i C(a+b, i) a^i b^(a+b-i)`. -/
+def binTerm (a b i : ℕ) : ℕ := (a + b).choose i * a ^ i * b ^ (a + b - i)
+
+theorem binTerm_succ_mul (a b i : ℕ) (hi : i < a + b) :
+    binTerm a b (i + 1) * ((i + 1) * b) = binTerm a b i * ((a + b - i) * a) := by
+  unfold binTerm
+  have h := Nat.choose_succ_right_eq (a + b) i
+  have e : a + b - i = (a + b - (i + 1)) + 1 := by omega
+  rw [e, pow_succ, pow_succ]
+  rw [show (a + b).choose (i + 1) * (a ^ i * a) * b ^ (a + b - (i + 1)) * ((i + 1) * b) =
+      ((a + b).choose (i + 1) * (i + 1)) * (a ^ i * a * (b ^ (a + b - (i + 1)) * b)) by ring,
+    h, ← e]
+  ring
+
+theorem binTerm_le_succ {a b i : ℕ} (hb : 1 ≤ b) (hi : i < a) :
+    binTerm a b i ≤ binTerm a b (i + 1) := by
+  have h := binTerm_succ_mul a b i (by omega)
+  have hpos : 0 < (i + 1) * b := by positivity
+  have h2 : (i + 1) * b ≤ (a + b - i) * a := by
+    have : (i + 1) * b ≤ a * b := Nat.mul_le_mul_right b (by omega)
+    have : a * b ≤ (a + b - i) * a := by
+      rw [mul_comm a b]; exact Nat.mul_le_mul_right a (by omega)
+    omega
+  have : binTerm a b i * ((i + 1) * b) ≤ binTerm a b (i + 1) * ((i + 1) * b) := by
+    rw [h]; exact Nat.mul_le_mul_left _ h2
+  exact Nat.le_of_mul_le_mul_right this hpos
+
+theorem binTerm_succ_le {a b i : ℕ} (hb : 1 ≤ b) (hi : a ≤ i) :
+    binTerm a b (i + 1) ≤ binTerm a b i := by
+  rcases lt_or_ge i (a + b) with hl | hl
+  · have h := binTerm_succ_mul a b i hl
+    have hpos : 0 < (i + 1) * b := by positivity
+    have h2 : (a + b - i) * a ≤ (i + 1) * b := by
+      have : (a + b - i) * a ≤ b * a := Nat.mul_le_mul_right a (by omega)
+      have : b * a ≤ (i + 1) * b := by rw [mul_comm b a]; exact Nat.mul_le_mul_right b (by omega)
+      omega
+    have : binTerm a b (i + 1) * ((i + 1) * b) ≤ binTerm a b i * ((i + 1) * b) := by
+      rw [h]; exact Nat.mul_le_mul_left _ h2
+    exact Nat.le_of_mul_le_mul_right this hpos
+  · unfold binTerm
+    rw [Nat.choose_eq_zero_of_lt (by omega)]; simp
+
+/-- The term at `i = a` is the largest. -/
+theorem binTerm_le {a b : ℕ} (hb : 1 ≤ b) (i : ℕ) : binTerm a b i ≤ binTerm a b a := by
+  rcases le_or_gt i a with h | h
+  · have key : ∀ d j, j + d = a → binTerm a b j ≤ binTerm a b a := by
+      intro d
+      induction d with
+      | zero => intro j hj; rw [show j = a by omega]
+      | succ d ih =>
+        intro j hj
+        exact (binTerm_le_succ hb (by omega)).trans (ih (j + 1) (by omega))
+    exact key (a - i) i (by omega)
+  · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt h
+    clear h
+    induction d with
+    | zero => exact binTerm_succ_le hb le_rfl
+    | succ d ih =>
+      calc binTerm a b (a + (d + 1) + 1) ≤ binTerm a b (a + d + 1) :=
+            binTerm_succ_le hb (by omega)
+        _ ≤ _ := ih
+
+/-- C202, the entropy step in integers: `(a+b)^(a+b) ≤ (a+b+1) C(a+b, a) a^a b^b`, that is
+    `C(ℓ, a) ≥ 2^(ℓ H(a/ℓ))/(ℓ+1)` (zeta paper, proof of Theorem thm:nodrop, lower bound). -/
+theorem pow_le_succ_mul_choose (a : ℕ) {b : ℕ} (hb : 1 ≤ b) :
+    (a + b) ^ (a + b) ≤ (a + b + 1) * ((a + b).choose a * a ^ a * b ^ b) := by
+  rw [add_pow]
+  simp only [Nat.cast_id]
+  have : ∑ i ∈ range (a + b + 1), a ^ i * b ^ (a + b - i) * (a + b).choose i =
+      ∑ i ∈ range (a + b + 1), binTerm a b i :=
+    sum_congr rfl fun i _ => by unfold binTerm; ring
+  rw [this]
+  have h := sum_le_card_nsmul (range (a + b + 1)) (binTerm a b) (binTerm a b a)
+    (fun i _ => binTerm_le hb i)
+  rw [card_range, smul_eq_mul] at h
+  unfold binTerm at h
+  rw [show a + b - a = b by omega] at h
+  exact h
+
+/-- C202, the lower bound of `S(k)` in integers: for `2^(a+b) < 3^a` and `2^(t+b) < 3^t`,
+    `(a+b)^((a+b) m) ≤ ((a+b+1) a^a b^b)^m S(t + (a+b) m)`. -/
+theorem pow_le_mul_noDropCount {t a b : ℕ} (hb : 1 ≤ b) (ht : 2 ^ (t + b) < 3 ^ t)
+    (hab : 2 ^ (a + b) < 3 ^ a) (m : ℕ) :
+    (a + b) ^ ((a + b) * m) ≤
+      ((a + b + 1) * a ^ a * b ^ b) ^ m * noDropCount (t + (a + b) * m) := by
+  have h1 := pow_le_succ_mul_choose a hb
+  have h2 := choose_pow_le_noDropCount ht hab m
+  calc (a + b) ^ ((a + b) * m) = ((a + b) ^ (a + b)) ^ m := by rw [pow_mul]
+    _ ≤ ((a + b + 1) * ((a + b).choose a * a ^ a * b ^ b)) ^ m := Nat.pow_le_pow_left h1 m
+    _ = ((a + b + 1) * a ^ a * b ^ b) ^ m * (a + b).choose a ^ m := by
+        rw [← mul_pow]; congr 1; ring
+    _ ≤ _ := Nat.mul_le_mul_left _ h2
 
 end AcceleratedCollatz
