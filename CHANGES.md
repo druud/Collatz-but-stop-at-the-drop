@@ -3,6 +3,11 @@
 The changes to this repository since its first public release, newest
 first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
+## After R_108
+
+- The drop zeta draft, Draft (20): the mass distribution principle is cited from the 2nd
+  edition of Falconer's *Fractal Geometry* (2003, Principle 4.2, p. 60), where it was checked.
+
 ## R_108 (29 November 2026)
 
 - The drop zeta draft, Draft (19), its Lean section also: the counts for any multiplier q, both

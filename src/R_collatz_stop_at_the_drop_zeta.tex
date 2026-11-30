@@ -21,6 +21,7 @@
 %       as Remark rem:eggleston (C200).
 % (19): in Lean the entropy step (pow_le_succ_mul_choose, pow_le_mul_noDropCount; C202) and the parity map
 %       on Z_2 (TParityZ2: toZModPow_parityZ2_eq_iff, parityZ2_bijective; C204); the counts for any q (TNoDropQ; C210).
+% (20): the mass distribution principle cited from the 2nd edition of Falconer (2003), checked there (C211).
 % (13): the exact count of S(k) in Lean (TNoDropCount: noDropCount_add_sum, p2_of_firstDrop; C135).
 \documentclass[10pt,a4paper,titlepage]{article}
 \usepackage[utf8]{inputenc}
@@ -644,7 +645,7 @@
   \Large The drop zeta function}
 \author{\textbf{Ruud H.G. van Tol}}
 \date{\begin{tikzpicture}\dropturnfig\end{tikzpicture}\\[5ex]
-  \textbf{Draft (19)}\\[8ex]
+  \textbf{Draft (20)}\\[8ex]
   {\small\copyright\ 2026 Ruud H.G. van Tol. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
 }
 
@@ -2696,7 +2697,8 @@ counts the prefixes of length $t + \ell m$: $C^m \le S(t + \ell m)$). Spread a m
 each of the $C^m$ classes of length $t + \ell m$ that meet $Y$ gets $C^{-m}$. A set $U$ of diameter $2^{-k}$,
 with $t + \ell m \le k < t + \ell(m+1)$, lies in one class of length $k$, so with $s = \log_2 C/\ell$,
 $\mu(U) \le C^{-m} = 2^{-s\ell m} < 2^{s(t+\ell)}\,(2^{-k})^s$, and the mass distribution principle
-(Falconer~\cite[Principle~4.2]{Falconer}) gives $\dim_H Q(E) \ge \dim_H Y \ge s$. Now fix a rational
+(Falconer~\cite[Principle~4.2, p.~60]{Falconer}; its proof uses only the definition of $\mathcal{H}^s$, so it holds in $\Z_2$)
+gives $\dim_H Q(E) \ge \dim_H Y \ge s$. Now fix a rational
 $q = c/d$ with $p < q < 1$ and take $a = jc$, $\ell = jd$: then $\ell < a\alpha$, that is
 $2^{a+b} < 3^a$, and $t$ large does the rest. In $1 = \sum_i \binom{\ell}{i} q^i(1-q)^{\ell-i}$ the term
 at $i = q\ell$ is the largest of the $\ell + 1$, so $C \ge 2^{\ell H(q)}/(\ell+1)$ and
@@ -3127,7 +3129,7 @@ Spectrum 11 (1989), 187--206.
 \bibitem{Everett1977} C.~J. Everett, \emph{Iteration of the number-theoretic function
   $f(2n) = n$, $f(2n+1) = 3n+2$}, Adv.\ Math.\ \textbf{25} (1977), 42--45.
 \bibitem{Falconer} K.~Falconer, \emph{Fractal Geometry: Mathematical Foundations and Applications},
-  3rd ed., Wiley, Chichester, 2014.
+  2nd ed., Wiley, Chichester, 2003.
 \bibitem{Feller2} W.~Feller, \emph{An Introduction to Probability Theory and Its Applications}, Vol.~II,
   2nd ed., Wiley, New York, 1971, Ch.~XII. % from memory: the chapter, not the section
 \bibitem{GitHub} Ruud H.G. van Tol, \emph{Collatz, but stop at the drop} (papers, Lean~4 sources),
