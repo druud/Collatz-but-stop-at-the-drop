@@ -5,6 +5,10 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_108
 
+- The drop zeta draft, Draft (21), its Lean section also: the counting core of the lower bound of
+  Theorem thm:nodrop (`TNoDropMass`: a word of length at least t + l m is a prefix of at most
+  C^d of the block words of length t + l (m + d), `card_prefix_runBlockSet_le`; the hypothesis of
+  the mass distribution principle in integers, `card_prefix_pow_mul_le`).
 - The drop zeta draft, Draft (20): the mass distribution principle is cited from the 2nd
   edition of Falconer's *Fractal Geometry* (2003, Principle 4.2, p. 60), where it was checked.
 
