@@ -5,6 +5,12 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_108
 
+- Lean: the back walk (`TBackWalk`): a word built from its end, letter by letter; letter 0 doubles
+  the class id and keeps the end value N = T^|s|(c), letter 1 adds t 3^(order) to N with a digit
+  t <= 2 (`tStep_iterate_classId_cons_true`), so N(s) = 1 + a base-3 numeral of these digits,
+  1 <= N(s) <= 3^(order s); the class drop rho < d c is N(s) < c(s) (`classDrop_iff`,
+  `classDrops_iff_backWalk`), and every word with class id above 3^(order s) drops at it
+  (`classDrop_of_three_pow_lt`).
 - The drop zeta draft, Draft (21), its Lean section also: the counting core of the lower bound of
   Theorem thm:nodrop (`TNoDropMass`: a word of length at least t + l m is a prefix of at most
   C^d of the block words of length t + l (m + d), `card_prefix_runBlockSet_le`; the hypothesis of
