@@ -5,6 +5,10 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_108
 
+- Papers 3 (Draft: R_110) and zeta (Draft (22)): the best of the Order is now the DropRatioMax
+  class id; DropRatioMin(n) and DropRatioMax(n), the least and largest drop ratio over the class
+  ids of Order n, defined in the zeta paper; its R(n) is written rho_max(n), as in paper 3; the
+  share is eta, so theta is the floor only.
 - Lean: a word that starts with a ones drops at its class id once n (L^14 + 1) < 2^a - 1, given
   Rhin's bound alone, at every Order (`leadingRun_drop`, `TRunDrop`): class ids with about
   15 log2 n trailing one-bits drop. More generally a run of a ones that starts at level 3^o/2^P

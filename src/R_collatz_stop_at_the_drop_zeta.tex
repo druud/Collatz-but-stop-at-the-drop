@@ -218,7 +218,7 @@
 \draw[treea, line width=0.5pt] (1.050,0.000) circle (0.07);
 \fill[treea] (3.002,-0.000) circle (0.05);
 \draw[treea, line width=1.1pt] (-3.6,-4.65) -- (-2.8,-4.65);
-\node[font=\scriptsize, text=treeat, anchor=west] at (-2.7,-4.65) {best};
+\node[font=\scriptsize, text=treeat, anchor=west] at (-2.7,-4.65) {DropRatioMax};
 \node[font=\scriptsize\ttfamily, text=treeat, anchor=west] at (-0.6,-4.65) {1101110100};
 \node[font=\scriptsize, text=treeat, anchor=east] at (2.6,-4.65) {$347$};
 \node[font=\scriptsize, text=treeat, anchor=west] at (2.6,-4.65) {$\to 248$};
@@ -487,7 +487,7 @@
 \fill[darkgray] (3.640,-10.000) circle (0.04);
 \fill[darkgray] (4.160,-10.000) circle (0.04);
 \node[anchor=west, font=\scriptsize, text=gray] at (7.580,0.450) {class id};
-\node[anchor=west, font=\scriptsize, text=gray] at (9.430,0.450) {best of Order};
+\node[anchor=west, font=\scriptsize, text=gray] at (9.430,0.450) {DropRatioMax};
 \fill[treea] (0.520,0.000) circle (0.08);
 \draw[treea, densely dotted, line width=0.3pt] (0.640,0.000) -- (5.060,0.000);
 \node[circle, draw=treea, line width=0.4pt, inner sep=0.6pt, minimum size=0.30cm, font=\scriptsize, text=treeat] at (5.230,0.000) {\textbf{1}};
@@ -646,7 +646,7 @@
   \Large The drop zeta function}
 \author{\textbf{Ruud H.G. van Tol}}
 \date{\begin{tikzpicture}\dropturnfig\end{tikzpicture}\\[5ex]
-  \textbf{Draft (21)}\\[8ex]
+  \textbf{Draft (22)}\\[8ex]
   {\small\copyright\ 2026 Ruud H.G. van Tol. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
 }
 
@@ -663,7 +663,7 @@ $T^L(x)/x$ of an Order lie between two bounds. From below, the floor: the floors
 $[1/2, 1)$, and neighbouring floors of the Orders $0$ to $N$ differ by at most three ratios $3^k/2^l$
 or $2^l/3^k$, the intervals of Pythagorean tuning. From above, the cycle point $x^\ast = \rho/(2^L - 3^n)$ of a word: a
 class id drops exactly when it lies above it, exactly when the binary expansion of $x^\ast$ is purely
-periodic after its first $L$ digits, and the best of the Order, the class id with the highest drop
+periodic after its first $L$ digits, and the DropRatioMax class id of the Order, the class id with the highest drop
 ratio, is the one with the largest share $x^\ast/c$ (paper~3 of the series finds it). With the floors as its primes, all powers of $F = 3/4$, we study
 \[
 Z(s) = \frac{1}{1 - P(s)}, \qquad P(s) = \sum_{\text{drop words}} 2^{-Ls}\,3^{-n(1-s)},
@@ -709,9 +709,9 @@ For a class id $c$ of Order $n$, with $x^\ast = \rho/(2^L - 3^n)$,
 \[
 1 - \frac{T^L(c)}{c} = \Bigl(1 - \frac{3^n}{2^L}\Bigr)\Bigl(1 - \frac{x^\ast}{c}\Bigr),
 \]
-so $c$ drops exactly when $c > x^\ast$, and the best of the Order is the class id with the largest
-$\theta = x^\ast/c$. Where the best lies, the two exact searches for it, Dinkelbach's method and the
-meeting split are in paper~3~\cite[Ch.~4, 5]{Paper3}; the bests of Orders $1$ to $378$ are OEIS
+so $c$ drops exactly when $c > x^\ast$, and the DropRatioMax class id of the Order is the class id with the largest
+$\eta = x^\ast/c$. Where the DropRatioMax class id lies, the two exact searches for it, Dinkelbach's method and the
+meeting split are in paper~3~\cite[Ch.~4, 5]{Paper3}; the DropRatioMax class ids of Orders $1$ to $378$ are OEIS
 A402443\oeisidx{A402443}~\cite{OEIS_A402443}.
 \end{mainthm}
 
@@ -801,7 +801,7 @@ product: $B$ a record Order.
 \emph{The cycle point.} The cycle point of a parity word, $\rho/(2^L - 3^n)$, is Böhm and
 Sontacchi's~\cite[Prop.~5]{BohmSontacchi1978} and, for every word and over the rationals with odd
 denominator, Lagarias's~\cite[Thm.~2.1]{Lagarias1990}. The smallest start of each Order is OEIS
-A122442\oeisidx{A122442}~\cite{OEIS_A122442}. The admissible words, their tree, the best of the Order
+A122442\oeisidx{A122442}~\cite{OEIS_A122442}. The admissible words, their tree, the DropRatioMax class id of the Order
 and the names used here are those of the series this paper stands beside~\cite{Paper1,Paper2,Paper3}.
 
 \emph{The zeta function.} The bound $L\,N(n) \le \binom{L}{n}$ with its equality case, and a lower
@@ -815,7 +815,7 @@ classical (Feller~\cite{Feller2}).
 
 As far as we know, the following are new: the reading of the three gaps on the floors (the end
 ratios as Pythagorean intervals, counted by the last lower and upper record Orders); the question
-of the best of the Order by the share in Theorem~B, and the cycle point read on its binary digits;
+of the DropRatioMax class id of the Order by the share in Theorem~B, and the cycle point read on its binary digits;
 the function $Z$, Theorems~D, G and~I (the main term of~I is the
 renewal theorem~\cite{Feller2}), the identity of Theorem~F with its restricted sum and its reading on
 the floors, Theorem~H, Theorem~J (its lower bound by blocks; Eggleston's sets~\cite{Eggleston1949} give it too, Remark~\ref{rem:eggleston}), and Computation~E.
@@ -828,9 +828,9 @@ the floors, Theorem~H, Theorem~J (its lower bound by blocks; Eggleston's sets~\c
 \label{sec:intro}
 This paper looks at the drop of a start from three sides. The \emph{floors} (Sections~\ref{sec:picture}
 and~\ref{sec:gaps}) bound the drop ratios of each Order from below; the \emph{cycle point}
-(Sections~\ref{sec:wall} and~\ref{sec:cycle}) bounds them from above, through the best of the Order; the octave clock
+(Sections~\ref{sec:wall} and~\ref{sec:cycle}) bounds them from above, through the DropRatioMax class id of the Order; the octave clock
 (Section~\ref{sec:octave}) shows both bounds of every Order on one picture, each Order as a short arc
-from its floor to its best; and the drop zeta function (Sections~\ref{sec:zeta} to~\ref{sec:compare})
+from its floor to its DropRatioMax class id; and the drop zeta function (Sections~\ref{sec:zeta} to~\ref{sec:compare})
 counts the drops with the drop words as its primes, among which the floors are the powers of
 $F = 3/4$ (Proposition~\ref{prop:primes}). Section~\ref{sec:picture} opens in the style of
 paper~1~\cite{Paper1}, without proofs.
@@ -849,22 +849,22 @@ $2^L$, and its least member above $1$, the \keyterm{classid}{class id} $c$, stan
 \termhere{dropratio}All starts of a class are mapped by one affine map, $2^L T^L(x) = 3^n x + \rho$ (Lemma~\ref{lem:affine}), so the \keyterm{dropratio}{drop ratio}
 $T^L(x)/x = 3^n/2^L + \rho/(2^L x)$ is highest at the class id. Every start of Order $n$ falls at least
 to $3^n/2^L$ of itself; the \fwdterm{rho}{constant} $\rho$ is what holds it up. \termhere{best}We ask, per Order: which class
-id falls the least? We call it the \keyterm{best}{best of the Order}. \termhere{widthidentity}Its ratio is the one closest to $1$, so it
+id falls the least? We call it the \keyterm{best}{DropRatioMax class id}. \termhere{widthidentity}Its ratio is the one closest to $1$, so it
 is the hardest case of the statement that every class id drops at its word, Terras's coefficient
 stopping time conjecture, in the series called the \keyterm{widthidentity}{width identity}.
 
 \medskip
 The answer has a clean form (Theorem~\ref{thm:cycle}): each word has a rational \fwdterm{cyclepoint}{cycle point}
-$x^\ast = \rho/(2^L - 3^n)$, the strict minimum of its own rational cycle, and the best is the class id
-with the largest \fwdterm{share}{share} $\theta = x^\ast/c$. Where the best lies, and how it is found, is in paper~3~\cite[Ch.~4, 5]{Paper3}: the
-largest $\rho$, the constant \fwdsym{R}{$R(n)$} of the \fwdterm{wallword}{wall word}
-(Section~\ref{sec:wall}), bounds it in a window, and two exact searches give the bests of Orders $1$
+$x^\ast = \rho/(2^L - 3^n)$, the strict minimum of its own rational cycle, and the DropRatioMax class id is the class id
+with the largest \fwdterm{share}{share} $\eta = x^\ast/c$. Where the DropRatioMax class id lies, and how it is found, is in paper~3~\cite[Ch.~4, 5]{Paper3}: the
+largest $\rho$, the constant \fwdsym{R}{$\rho_{\max}(n)$} of the \fwdterm{wallword}{wall word}
+(Section~\ref{sec:wall}), bounds it in a window, and two exact searches give the DropRatioMax class ids of Orders $1$
 to $378$ (OEIS A402443\oeisidx{A402443}). Here the cycle point serves the drop itself
 (Remark~\ref{rem:digits}). Section~\ref{sec:lean} gives the formalization in Lean, and
 Appendix~\ref{app:floors} the floors of Orders $0$ to $45$ and the record Orders.
 
 \medskip
-The picture on the title page shows four words of Order $6$ (Remark~\ref{rem:order6}) as turns: the best, the
+The picture on the title page shows four words of Order $6$ (Remark~\ref{rem:order6}) as turns: the DropRatioMax class id, the
 smallest start, the word with all its ones first, and the \fwdterm{wallword}{wall word}. After $\ell$ letters a word
 stands at the distance $T^\ell(c)/c$ from the centre, divided by $2^z$ for the $z$ zeros that end it. So it starts on
 the axis at $1/2^z$, and its last $1$ brings it back to the axis at its drop ratio, just inside the circle of
@@ -874,7 +874,7 @@ $2/3$ as far as the one before it, and each $0$ between them doubles that. A dot
 \texttt{drop\_turn.html} of the repository draws this picture for the Orders $2$ to $14$, with other scalings.
 
 \medskip
-The Lean files, the scripts and the data (the bests with their certificates, the smallest starts) are at
+The Lean files, the scripts and the data (the DropRatioMax class ids with their certificates, the smallest starts) are at
 \url{https://github.com/druud/Collatz-but-stop-at-the-drop}, in \texttt{src/lean\_files/}
 (\texttt{AcceleratedCollatz/Zeta/} and \texttt{zeta/}).
 The script \texttt{paper\_numbers.py} there recomputes the numbers of this paper and compares each
@@ -886,7 +886,7 @@ partner; Section~\ref{sec:lean} tells how.
 \begin{tikzpicture}\droptreefig\end{tikzpicture}
 \caption{The admissible words of Orders $1$ to $6$ as one tree, the letter number on top. From
 each node the $0$ goes straight on and the $1$ to the next free row. Each word ends at its Order
-(bold) and its class id. Bold paths: the best of each Order (its Order circled), with $c \to T^L(c)$
+(bold) and its class id. Bold paths: the DropRatioMax class id of each Order (its Order circled), with $c \to T^L(c)$
 and the ratio $T^L(c)/c$ to four decimals. Colours: the Okabe--Ito palette~\cite{OkabeIto2002}, which stays distinguishable under the common
 kinds of colour blindness; each Order is also written as a number.}
 \label{fig:tree}
@@ -900,10 +900,11 @@ kinds of colour blindness; each Order is also written as a number.}
 \boxhere{order}Order $n$\index{Order@\termlink{order}{Order $n$}|textbf} & the number of odd steps up to the drop. \\ \hline
 \boxhere{classid}class id $c$\index{class id@\termlink{classid}{class id $c$}|textbf} & the least member above $1$ of the residue class of an admissible word; it stands for the class. \\ \hline
 \boxhere{dropratio}drop ratio\index{drop ratio@\termlink{dropratio}{drop ratio}|textbf} & $T^L(x)/x$: how far a start falls at its drop; at least $3^n/2^L$. \\ \hline
-\boxhere{best}best of the Order\index{best of the Order@\termlink{best}{best of the Order}|textbf} & the class id of Order $n$ with the highest drop ratio: the one that falls the least. \\ \hline
+\boxhere{best}DropRatioMax class id\index{DropRatioMax class id@\termlink{best}{DropRatioMax class id}|textbf} & the class id of Order $n$ with the highest drop ratio: the one that falls the least. \\ \hline
+DropRatioMin, DropRatioMax\index{DropRatioMin, DropRatioMax|textbf} & the least and the largest drop ratio over the class ids of Order $n$ (Order $3$: $20/23$ and $10/11$); the floor $\theta_n$ lies below both. \\ \hline
 \boxhere{widthidentity}width identity\index{width identity@\termlink{widthidentity}{width identity}|textbf} & every class id $c > 1$ drops at the end of its word (Terras's coefficient stopping time conjecture); it holds for Orders up to $10\,781\,273$~\cite{Paper2}. \\ \hline
 A122442\oeisidx{A122442} & the smallest start of each Order. \\ \hline
-A402443\oeisidx{A402443} & the bests of the Orders~\cite[Ch.~4]{Paper3}.
+A402443\oeisidx{A402443} & the DropRatioMax class ids of the Orders~\cite[Ch.~4]{Paper3}.
 \end{wordbox}
 
 %------------------------------------------------------------------------------------------------
@@ -1188,9 +1189,13 @@ By Lemma~\ref{lem:affine},
 with the same $\rho > 0$ for the whole class, and $x \ge c$ by the choice of $c$.
 \end{proof}
 
-\begin{definition}[Best of the Order]
-The \emph{best of Order $n$} is the class id $c$ of Order $n$ with the largest drop ratio
-$T^L(c)/c$. By Lemma~\ref{lem:member} it is also the start $x > 1$ of Order $n$ with the largest ratio.
+\begin{definition}[DropRatioMin, DropRatioMax]
+Among the class ids of Order $n$, $\mathrm{DropRatioMin}(n)$ and $\mathrm{DropRatioMax}(n)$ are the least and the largest
+drop ratio $T^L(c)/c$; the class ids with them are the \emph{DropRatioMin} and the \emph{DropRatioMax class id of
+Order $n$}. By Lemma~\ref{lem:member} the DropRatioMax class id is also the start $x > 1$ of Order $n$ with the largest ratio;
+the DropRatioMin class id is not the start with the least ratio, as the drop ratios fall along each class. In Order $3$
+the class ids are $11$ and $23$, with $\mathrm{DropRatioMax}(3) = 10/11$ and $\mathrm{DropRatioMin}(3) = 20/23$; the start
+$75$ of the class of $11$ has the smaller $64/75$.
 \end{definition}
 
 \begin{remark}
@@ -1212,14 +1217,14 @@ Its class id is $c = 347$ (Lemma~\ref{lem:congruence}), and
 \[
 3^6\cdot 347 + 989 = 253\,952 = 2^{10}\cdot 248,
 \]
-so $d = 248$ and the drop ratio is $248/347$. By Lemma~\ref{lem:member} the best of the Order is the
+so $d = 248$ and the drop ratio is $248/347$. By Lemma~\ref{lem:member} the DropRatioMax class id of the Order is the
 word with the largest $\rho/c$: a large constant (ones late) against a small class id. The wall word
 \bw{1101101100} (Section~\ref{sec:wall}) has the largest constant, $\rho = 1085$, with $c = 507$; the
 word \bw{1111101000} has the smallest class id, $c = 287$ (A122442\oeisidx{A122442}), with $\rho = 697$. Neither wins:
 \[
 \frac{989}{347} > \frac{697}{287} > \frac{1085}{507},
 \]
-and these three lead the twelve words of Order $6$; the best is $347$ (\texttt{boo\_count.py}).
+and these three lead the twelve words of Order $6$; the DropRatioMax class id is $347$ (\texttt{boo\_count.py}).
 \end{remark}
 
 \begin{remark}[The number of words]
@@ -1230,7 +1235,7 @@ OEIS A100982\oeisidx{A100982}~\cite{OEIS_A100982}:
 1,\ 1,\ 2,\ 3,\ 7,\ 12,\ 30,\ 85,\ 173,\ 476 \qquad (n = 1, \ldots, 10).
 \]
 Order $124$ has a number of words of $53$ digits, Order $378$ one of $168$ digits
-(\texttt{boo\_count.py}, exact). So the searches for the best~\cite[Ch.~4]{Paper3} never list the words of an
+(\texttt{boo\_count.py}, exact). So the searches for the DropRatioMax class id~\cite[Ch.~4]{Paper3} never list the words of an
 Order: they stop at a window on the class ids.
 \end{remark}
 
@@ -1258,8 +1263,8 @@ drop words; its \keyterm{floor}{floor} is $\theta_n = 3^n/2^{p_2(n)}$, the slope
 So $\theta_0 = 1/2$ and $1/2 < \theta_n < 1$ for $n \ge 1$; with $e_n = p_2(n) - n\alpha \in (0, 1]$,
 $\theta_n = 2^{-e_n}$, and $e_n = 1 - \{n\alpha\}$ for $n \ge 1$. For a start $x$ of a class of Order $n$,
 $T^L(x)/x = \theta_n + \rho_w/(2^L x)$ falls strictly towards $\theta_n$ along the class
-(Lemma~\ref{lem:member}): the floor is the infimum of the drop ratios of the Order, never attained,
-and the drop ratio of the best is their maximum.
+(Lemma~\ref{lem:member}): the floor is the infimum of the drop ratios of the Order, never attained;
+$\mathrm{DropRatioMin}(n)$, the least over the class ids, lies above it, and $\mathrm{DropRatioMax}(n)$ is their maximum.
 
 \begin{lemma}[Terras]\label{lem:mass}
 $\sum_{n \ge 0} m_n = 1$.
@@ -1400,27 +1405,27 @@ that keeps the prefix before it admissible.
 \label{thm:wall}
 \termhere{R}For every admissible word of Order $n$, $k_q \le p_2(q-1) - 1$ for each $q$, hence
 \[
-\rho \le \keysym{R}{R(n)} = \sum_{q=1}^{n} 3^{\,n-q}\,2^{p_2(q-1)-1},
+\rho \le \keysym{R}{\rho_{\max}(n)} = \sum_{q=1}^{n} 3^{\,n-q}\,2^{p_2(q-1)-1},
 \]
 with equality only for the wall word.
 \end{theorem}
 \begin{proof}
 $k_1 = 0 = p_2(0) - 1$. For $q \ge 2$ the prefix before the $q$-th one is nonempty and proper, with
 $q-1$ ones in $k_q$ letters, so $2^{k_q} < 3^{q-1} < 2^{p_2(q-1)}$ and $k_q \le p_2(q-1) - 1$. Hence
-$R(n) - \rho = \sum_q 3^{n-q}\bigl(2^{p_2(q-1)-1} - 2^{k_q}\bigr) \ge 0$, with equality only if every
+$\rho_{\max}(n) - \rho = \sum_q 3^{n-q}\bigl(2^{p_2(q-1)-1} - 2^{k_q}\bigr) \ge 0$, with equality only if every
 $k_q$ is on the wall. The wall word is admissible: a nonempty proper prefix of length $\ell$ with $j$
 ones has $\ell \le p_2(j) - 1$ (the next one, at $p_2(j)-1$, is not in it; for $j = n$, $\ell < p_2(n)$),
 so $2^\ell \le 2^{p_2(j)-1} < 3^j$. \cite[Thm.~2.6]{Terras1976}; \cite[Thm.~A]{Paper3}.
 \end{proof}
 
-The window of the best, the tail bound below a prefix and the lower wall $\rho \ge 3^n - 2^n$ that
+The window of the DropRatioMax class id, the tail bound below a prefix and the lower wall $\rho \ge 3^n - 2^n$ that
 build on it are in paper~3~\cite[Ch.~4]{Paper3}.
 
 \nopagebreak
 
 \begin{wordbox}
 \boxhere{wallword}wall word\index{wall word@\termlink{wallword}{wall word}|textbf} & the word of Order $n$ with each one as late as admissibility allows: its $q$-th one at letter $p_2(q-1)-1$. \\ \hline
-\boxhere{R}$R(n)$\index{R@\termlink{R}{$R(n)$}|textbf} & the constant of the wall word, the largest $\rho$ of Order $n$.
+\boxhere{R}$\rho_{\max}(n)$\index{rho max@\termlink{R}{$\rho_{\max}(n)$}|textbf} & the constant of the wall word, the largest $\rho$ of Order $n$.
 \end{wordbox}
 
 %------------------------------------------------------------------------------------------------
@@ -1430,26 +1435,26 @@ build on it are in paper~3~\cite[Ch.~4]{Paper3}.
 \begin{definition}[Cycle point, share]
 \label{def:cycle}
 \termhere{cyclepoint}\termhere{share}For a word of Order $n$ let \keysym{cyclepoint}{$x^\ast$} $= \rho/(2^L - 3^n)$, the rational fixed point of
-$x \mapsto (3^n x + \rho)/2^L$~\cite[Prop.~5]{BohmSontacchi1978}, \cite[Thm.~2.1]{Lagarias1990}, above which a start of the word drops at its end~\cite[Prop.~1.7]{Terras1976}, and for its class id $c$ let \keysym{share}{$\theta$} $= x^\ast/c$, its \emph{share}.
+$x \mapsto (3^n x + \rho)/2^L$~\cite[Prop.~5]{BohmSontacchi1978}, \cite[Thm.~2.1]{Lagarias1990}, above which a start of the word drops at its end~\cite[Prop.~1.7]{Terras1976}, and for its class id $c$ let \keysym{share}{$\eta$} $= x^\ast/c$, its \emph{share}.
 \end{definition}
 
 \begin{theorem}
 \label{thm:cycle}
-$1 - T^L(c)/c = (1 - 3^n/2^L)(1 - \theta)$. Hence the best of the Order is the class id with
-the largest $\theta$, and $T^L(c) < c$ exactly when $c > x^\ast$.
+$1 - T^L(c)/c = (1 - 3^n/2^L)(1 - \eta)$. Hence the DropRatioMax class id of the Order is the class id with
+the largest $\eta$, and $T^L(c) < c$ exactly when $c > x^\ast$.
 \end{theorem}
 \begin{proof}
 By Lemma~\ref{lem:affine}, $1 - T^L(c)/c = 1 - 3^n/2^L - \rho/(2^L c)$, and
-$(1 - 3^n/2^L)\,\theta = \frac{2^L - 3^n}{2^L}\cdot\frac{\rho}{(2^L - 3^n)\,c} = \rho/(2^L c)$. As
-$1 - 3^n/2^L > 0$, the ratio $T^L(c)/c$ grows with $\theta$, and $T^L(c) < c$ exactly when $\theta < 1$.
+$(1 - 3^n/2^L)\,\eta = \frac{2^L - 3^n}{2^L}\cdot\frac{\rho}{(2^L - 3^n)\,c} = \rho/(2^L c)$. As
+$1 - 3^n/2^L > 0$, the ratio $T^L(c)/c$ grows with $\eta$, and $T^L(c) < c$ exactly when $\eta < 1$.
 \end{proof}
 
 \begin{remark}
 \label{rem:width}
 That every class id $c > 1$ of every Order satisfies $c > x^\ast$ is the width identity of the series
 (Terras's coefficient stopping time conjecture~\cite[Conj.~2.9]{Terras1976}):
-open in general, and the best of the Order is its hardest case. Terras proved it for the words of
-length up to $2592$~\cite[p.~252]{Terras1976}, which covers the Orders $1$ to $378$ of the bests
+open in general, and the DropRatioMax class id of the Order is its hardest case. Terras proved it for the words of
+length up to $2592$~\cite[p.~252]{Terras1976}, which covers the Orders $1$ to $378$ of the DropRatioMax class ids
 ($p_2(378) = 600$); with a range check it holds for every Order up to
 $10\,781\,273$~\cite{Paper2}. Before letter $L$ every start of the word
 rises: $T^\ell(x) = (3^{w_\ell}x + \rho_\ell)/2^\ell > x$ for $0 < \ell < L$. So each start $x > 1$ of an
@@ -1473,14 +1478,14 @@ the other, measured); this is a restatement, not a proof.
 \end{remark}
 
 The cycle point is the strict minimum of its rational cycle, it lies below a ceiling that depends on
-$L/n$ only, and with the largest $\rho$ it bounds where the best can lie; these, the two exact
+$L/n$ only, and with the largest $\rho$ it bounds where the DropRatioMax class id can lie; these, the two exact
 searches, Dinkelbach's method and the meeting split are in paper~3~\cite[Ch.~4, 5]{Paper3}.
 
 \nopagebreak
 
 \begin{wordbox}
 \boxhere{cyclepoint}cycle point $x^\ast$\index{cycle point@\termlink{cyclepoint}{cycle point $x^\ast$}|textbf} & $\rho/(2^L - 3^n)$, the rational fixed point of the affine map of a word; a class id drops exactly when it lies above it. \\ \hline
-\boxhere{share}share $\theta$\index{share theta@\termlink{share}{share $\theta$}|textbf} & $x^\ast/c$; the best of the Order is the class id with the largest share.
+\boxhere{share}share $\eta$\index{share eta@\termlink{share}{share $\eta$}|textbf} & $x^\ast/c$; the DropRatioMax class id of the Order is the class id with the largest share.
 \end{wordbox}
 
 %------------------------------------------------------------------------------------------------
@@ -1502,8 +1507,8 @@ record Orders $5, 17, 29, 41$ (steps $12$), $94, 147, 200, 253, 306$ (steps $53$
 
 On the linear clock (Figure~\ref{fig:octave}), $x$ at $2x - 1$ of a turn, the ratios of Order $n$
 spread over an arc from the floor (their infimum) to the largest ratio, which is at the first start
-of a class: the best of the Order (Section~\ref{sec:cycle}) (OEIS A402443). Its length is $2\rho^\ast/(2^L c^\ast)$ of a turn,
-$c^\ast$ the best and $\rho^\ast$ its constant: short where $c^\ast$ is large.
+of a class: the DropRatioMax class id of the Order (Section~\ref{sec:cycle}) (OEIS A402443). Its length is $2\rho^\ast/(2^L c^\ast)$ of a turn,
+$c^\ast$ the DropRatioMax class id and $\rho^\ast$ its constant: short where $c^\ast$ is large.
 
 \begin{figure}[ht]
 \centering
@@ -1622,7 +1627,7 @@ $c^\ast$ the best and $\rho^\ast$ its constant: short where $c^\ast$ is large.
 \end{tikzpicture}
 \caption{The linear octave clock, Orders $0$ to $20$ (Order $n$ on the $n$-th ring from the
 centre), $1 = 1/2$ at the top, clockwise. Red rings: the floors $3^n/2^{p_2(n)}$. Blue: the ratios
-$T^L(x)/x$ of the starts of Order $n$, from the floor to the best. Dashed: the lines of the comma
+$T^L(x)/x$ of the starts of Order $n$, from the floor to the DropRatioMax class id. Dashed: the lines of the comma
 ($n$, $n + 12$), dotted: of the limma ($n$, $n + 5$).}
 \label{fig:octave}
 \end{figure}
@@ -2948,7 +2953,7 @@ logarithmically singular (there) $P$, and the poles of $1/(1 - P)$ where $\zeta$
 \label{sec:lean}
 The library of this series~\cite{GitHub} holds the Lean~4 files of this paper, with Mathlib and without
 \texttt{sorry}, in \texttt{AcceleratedCollatz/Zeta/}: the masses and counts there, the floors in
-\texttt{Zeta/Floor/}, the best of the Order in \texttt{Zeta/Best/}.
+\texttt{Zeta/Floor/}, the DropRatioMax class id of the Order in \texttt{Zeta/Best/}.
 
 \subsection*{The masses and the floors}
 Theorem~\ref{thm:mass} is formalized in Lean~4 with Mathlib, without \texttt{sorry}, in the module
@@ -2989,13 +2994,13 @@ drops at the lengths $j \le k$, each times $2^{k-j}$, is $2^k$ (\lean{noDropCoun
 first drop at length $j$ with $o$ ones has $j = p_2(o)$ (\lean{p2\_of\_firstDrop}), so their counts
 are the $N(m)$ at the lengths $p_2(m)$: the first drops at length $j+1$ are exactly the drop words of length $j+1$ (\lean{firstDrop\_iff\_admissible}, \lean{firstDropCount\_eq}), so $S(k) + \sum_{p_2(m) \le k} N(m)\, 2^{k - p_2(m)} = 2^k$ (\lean{noDropCount\_add\_sum\_admSet}). From below, \lean{TNoDropLower}: for $2^{a+b} < 3^a$ and $2^{t+b} < 3^t$, a run of $t$ ones followed by any $m$ blocks of $a+b$ letters with $a$ ones each never drops, so $\binom{a+b}{a}^m \le S(t + (a+b)m)$ (\lean{choose\_pow\_le\_noDropCount}), with the largest binomial term in integers, $(a+b)^{a+b} \le (a+b+1)\binom{a+b}{a}a^ab^b$ (\lean{pow\_le\_succ\_mul\_choose}), so $(a+b)^{(a+b)m} \le \bigl((a+b+1)a^ab^b\bigr)^m S(t + (a+b)m)$ (\lean{pow\_le\_mul\_noDropCount}), the mirror of \lean{noDropCount\_mul\_le}, and $S(k)$ grows with $k$ (\lean{noDropCount\_le\_succ}); as $a/(a+b)$ falls to $p$ this gives $S(k) \ge 2^{k(H(p)-\varepsilon)}$ for large $k$, so $H(p)$ is the growth rate of $S(k)$ both ways. The counting core of the lower bound of Theorem~\ref{thm:nodrop} is \lean{TNoDropMass}: with $\ell = a + b$ and $C = \binom{\ell}{a}$, a word of length at least $t + \ell m$ is a prefix of at most $C^d$ of the $C^{m+d}$ block words of length $t + \ell(m+d)$ (\lean{card\_prefix\_runBlockSet\_le}), the mass bound $\mu(U) \le C^{-m}$; for a length $k < t + \ell(m+1)$, raised to the power $\ell$, count$^\ell \, C^k \le C^{t+\ell}\, C^{\ell(m+d)}$ (\lean{card\_prefix\_pow\_mul\_le}), the hypothesis of the mass distribution principle in integers. The isometry holds level by level in \lean{TParityIsometry}: the first $k$ parity letters of $x, y \ge 0$ agree iff $x \equiv y \pmod{2^k}$ (\lean{tBits\_eq\_iff\_modEq}), and the residues below $2^k$ and the words of length $k$ correspond one to one (\lean{tBits\_bijOn}). The passage to $\Z_2$ is \lean{TParityZ2}, in residues: the values at the approximations of $z \in \Z_2$ define \lean{parityZ2}, with $Q(z) \equiv Q(w) \pmod{2^k}$ iff $z \equiv w \pmod{2^k}$ (\lean{toZModPow\_parityZ2\_eq\_iff}), a bijection of $\Z_2$ (\lean{parityZ2\_bijective}; onto without compactness, its inverse built the same way) that on $x \ge 0$ reads the first letters of $x$ (\lean{toZModPow\_parityZ2\_natCast}). The dimensions are not formalized. For Remark~\ref{rem:nodropq}, \lean{TNoDropQ} has both bounds for the levels $q^o/2^j$ of any multiplier $q$ (\lean{noDropCountQ\_mul\_le}, \lean{choose\_pow\_le\_noDropCountQ}, \lean{pow\_le\_mul\_noDropCountQ}; $q = 3$ is \lean{noDropCountQ\_three}). Remark~\ref{rem:digits} is \lean{TCyclePointDigits}: for an odd $d > 0$ the digit states of $a/d$ return to $a$ iff $-d \le a \le 0$ (\lean{periodic\_iff}), and after $L$ digits of $x^\ast$ the state is $T^L(c) - c$ (\lean{iterate\_eq\_sub}), so the tail is periodic iff $T^L(c) \le c$ (\lean{tail\_periodic\_iff}). Theorem~\ref{thm:logz} is \lean{TLogZ} in its coefficient form: $x\,\partial/\partial x$ turns it into $x P_x = B(1 - P)$ with $B = \sum_{3^n < 2^L} \binom{L}{n} x^L y^n$, that is, for $3^n < 2^L$, $\binom{L}{n} = [p_2(n) = L]\, L\, N(n) + \sum_m N(m) \binom{L - p_2(m)}{n - m}$ over the $m \le n$ with $p_2(m) < L$ and $3^{n-m} < 2^{L - p_2(m)}$ (\lean{choose\_eq\_logz}); the case $L = p_2(n)$ is \lean{choose\_p2\_eq\_split}.
 
-\subsection*{The best of the Order}
+\subsection*{The DropRatioMax class id}
 The modules \texttt{AcceleratedCollatz/Zeta/Best/} (namespace \lean{AcceleratedCollatz.Best}) prove
 Lemma~\ref{lem:affine} (\lean{affine}, \lean{mem\_class\_iff}), Lemma~\ref{lem:congruence}
 (\lean{congruence}), Lemma~\ref{lem:member} (\lean{ratio\_lt\_of\_lt}), Theorem~\ref{thm:wall}
 (\lean{rho\_le\_wall}, \lean{rho\_eq\_wall\_iff}, \lean{wall\_eq\_sum}) and Theorem~\ref{thm:cycle}
 (\lean{one\_sub\_ratio}, \lean{ratio\_lt\_ratio\_iff}, \lean{drops\_iff}); the rest of these modules,
-the window, the certificates of the bests, Dinkelbach and the meeting split, belongs to
+the window, the certificates of the DropRatioMax class ids, Dinkelbach and the meeting split, belongs to
 paper~3~\cite[Ch.~4, 5, App.~A]{Paper3}. Böhm and Sontacchi's paper, with the cycle point of
 Definition~\ref{def:cycle}, has a Lean formalization of its own~\cite{BohmSontacchiLean}, the first paper
 formalized in the Collatz Conjecture Challenge~\cite{CCChallenge}.

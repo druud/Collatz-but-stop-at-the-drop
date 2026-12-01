@@ -4,10 +4,6 @@
 
   \indexspace
 
-  \item \termlink{best}{best of the Order}, \textbf{6}
-
-  \indexspace
-
   \item \termlink{classid}{class id $c$}, \textbf{6}
   \item \termlink{rho}{constant $\rho$}, \textbf{11}
   \item \termlink{cyclepoint}{cycle point $x^\ast$}, \textbf{15}
@@ -17,6 +13,8 @@
   \item \termlink{drop}{drop}, \textbf{6}
   \item \termlink{dropratio}{drop ratio}, \textbf{6}
   \item \termlink{dropvalue}{drop value $d$}, \textbf{11}
+  \item \termlink{best}{DropRatioMax class id}, \textbf{6}
+  \item DropRatioMin, DropRatioMax, \textbf{6}
 
   \indexspace
 
@@ -36,12 +34,12 @@
 
   \indexspace
 
-  \item \termlink{R}{$R(n)$}, \textbf{14}
   \item \termlink{record}{record Order}, \textbf{11}
+  \item \termlink{R}{$\rho_{\max}(n)$}, \textbf{14}
 
   \indexspace
 
-  \item \termlink{share}{share $\theta$}, \textbf{15}
+  \item \termlink{share}{share $\eta$}, \textbf{15}
 
   \indexspace
 

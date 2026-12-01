@@ -1,12 +1,15 @@
 \begin{theindex}
 
-  \item \termlink{bestorder}{best of the Order}, \textbf{7}
   \item \termlink{splitbound}{bound of a split}, \textbf{20}
 
   \indexspace
 
   \item \termlink{ceiling}{ceiling $t_n$}, \textbf{13}
   \item \termlink{cyclepoint}{cycle point $x^\ast$}, \textbf{13}
+
+  \indexspace
+
+  \item \termlink{bestorder}{DropRatioMax class id}, \textbf{7}
 
   \indexspace
 
@@ -51,7 +54,7 @@
 
   \item \termlink{S}{$S(k)$}, \textbf{22}
   \item \termlink{scan}{scan}, \textbf{23}
-  \item \termlink{share}{share $\theta$}, \textbf{13}
+  \item \termlink{share}{share $\eta$}, \textbf{13}
   \item \termlink{slack}{slack}, \textbf{13}
   \item \termlink{slanted}{slanted grid}, \textbf{6}
   \item \termlink{staircase}{staircase}, \textbf{6}
