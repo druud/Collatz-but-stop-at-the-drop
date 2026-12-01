@@ -323,4 +323,109 @@ theorem runWord_drop_all
   · exact runWord_drop hR rs hpos hk hA hn
   · exact classDropsAt_le_64497106 hX (order (runWord rs)) (by omega) _ hA rfl hc
 
+/-- A word that starts with a ones drops at its class id once n (L^14 + 1) < 2^a - 1, given
+  Rhin's bound, at every Order and for any number of runs: rho ≤ n 3^n, and the class id is
+  at least 2^a - 1. -/
+theorem leadingRun_drop (hR : RhinBound 1 14) (a : ℕ) (r : List Bool)
+    (hA : Admissible (List.replicate a true ++ r))
+    (ha : order (List.replicate a true ++ r) *
+      ((List.replicate a true ++ r).length ^ 14 + 1) < 2 ^ a - 1) :
+    rho (List.replicate a true ++ r) <
+      d_23 (List.replicate a true ++ r) * classId (List.replicate a true ++ r) := by
+  have h1 : 1 ≤ a := by
+    rcases Nat.eq_zero_or_pos a with h | h
+    · subst h; simp at ha
+    · exact h
+  have key := drop_of_run_split [] r a (order (List.replicate a true ++ r)) h1
+  simp only [List.nil_append] at key
+  have h3 : 3 ^ order (List.replicate a true ++ r) < 2 ^ (List.replicate a true ++ r).length :=
+    (seqProduct_lt_one_iff _).1 hA.lt_one
+  have hn1 : 1 ≤ order (List.replicate a true ++ r) := by
+    rw [order_append, order_replicate_true]; omega
+  have hRn := hR _ hn1
+  rw [← admissible_length _ hA, one_mul] at hRn
+  apply key h3
+  · have := rho_le_of_admissible _ hA
+    calc _ ≤ _ := this
+      _ ≤ _ := Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by norm_num) (Nat.sub_le _ _))
+  · simp [rho, affineNum]
+  · have ho : order ([] : List Bool) = 0 := rfl
+    rw [ho, List.length_nil, pow_zero, pow_zero, mul_one, one_mul, d_23]
+    obtain ⟨D, hDe⟩ : ∃ D, 2 ^ (List.replicate a true ++ r).length =
+        D + 3 ^ order (List.replicate a true ++ r) := ⟨_, (Nat.sub_add_cancel h3.le).symm⟩
+    rw [hDe] at hRn ⊢
+    rw [Nat.add_sub_cancel] at hRn ⊢
+    have hD1 : 1 ≤ D := by omega
+    generalize (List.replicate a true ++ r).length ^ 14 = M at hRn ha
+    generalize 3 ^ order (List.replicate a true ++ r) = E at hRn ⊢
+    generalize order (List.replicate a true ++ r) = n at ha ⊢
+    generalize 2 ^ a - 1 = A at ha ⊢
+    have g1 : D * (n * (M + 1)) < D * A := Nat.mul_lt_mul_of_pos_left ha (by omega)
+    nlinarith [g1, hRn]
+
+/-- rho of a prefix of an admissible word: at most its Order times 3^(Order - 1). -/
+theorem rho_prefix_le (p q : List Bool) (hA : Admissible (p ++ q)) :
+    rho p ≤ order p * 3 ^ (order p - 1) := by
+  apply rho_le_of_steps
+  intro k hk
+  have hkp : k < p.length := by
+    by_contra hge
+    rw [List.getElem?_eq_none (by omega)] at hk
+    simp at hk
+  rcases Nat.eq_zero_or_pos k with h0 | hpos
+  · rw [h0, pow_zero]; exact Nat.one_le_pow _ _ (by norm_num)
+  · have hlt : k < (p ++ q).length := by simp; omega
+    have h := hA.prefix_gt k hpos hlt
+    rw [one_lt_seqProduct_iff, List.length_take, min_eq_left hlt.le,
+      List.take_append_of_le_length hkp.le] at h
+    exact h.le
+
+/-- A run of a ones after a prefix p (Order o, length P) drops the word at its class id once
+  n (L^14 + 1) 3^o < 2^P (2^a - 1), given Rhin's bound, at every Order and for any number of
+  runs: the level 3^o/2^P where the run starts, times n (L^14 + 1), must stay below 2^a - 1. -/
+theorem anyRun_drop (hR : RhinBound 1 14) (p r : List Bool) (a : ℕ)
+    (hA : Admissible (p ++ List.replicate a true ++ r))
+    (ha : order (p ++ List.replicate a true ++ r) *
+      ((p ++ List.replicate a true ++ r).length ^ 14 + 1) * 3 ^ order p <
+        2 ^ p.length * (2 ^ a - 1)) :
+    rho (p ++ List.replicate a true ++ r) <
+      d_23 (p ++ List.replicate a true ++ r) * classId (p ++ List.replicate a true ++ r) := by
+  have h1 : 1 ≤ a := by
+    rcases Nat.eq_zero_or_pos a with h | h
+    · subst h; simp at ha
+    · exact h
+  have hord : order (p ++ List.replicate a true ++ r) = order p + a + order r := by
+    rw [order_append, order_append, order_replicate_true]
+  have h3 : 3 ^ order (p ++ List.replicate a true ++ r) <
+      2 ^ (p ++ List.replicate a true ++ r).length :=
+    (seqProduct_lt_one_iff _).1 hA.lt_one
+  have hRn := hR (order (p ++ List.replicate a true ++ r)) (by omega)
+  rw [← admissible_length _ hA, one_mul] at hRn
+  apply drop_of_run_split p r a (order (p ++ List.replicate a true ++ r)) h1 h3
+  · have := rho_le_of_admissible _ hA
+    calc _ ≤ _ := this
+      _ ≤ _ := Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by norm_num) (Nat.sub_le _ _))
+  · have hp := rho_prefix_le p (List.replicate a true ++ r) (by rwa [← List.append_assoc])
+    calc rho p ≤ order p * 3 ^ (order p - 1) := hp
+      _ ≤ order (p ++ List.replicate a true ++ r) * 3 ^ order p :=
+        Nat.mul_le_mul (by omega) (Nat.pow_le_pow_right (by norm_num) (Nat.sub_le _ _))
+  · rw [d_23]
+    obtain ⟨D, hDe⟩ : ∃ D, 2 ^ (p ++ List.replicate a true ++ r).length =
+        D + 3 ^ order (p ++ List.replicate a true ++ r) := ⟨_, (Nat.sub_add_cancel h3.le).symm⟩
+    rw [hDe] at hRn ⊢
+    rw [Nat.add_sub_cancel] at hRn ⊢
+    generalize (p ++ List.replicate a true ++ r).length ^ 14 = M at hRn ha
+    generalize 3 ^ order (p ++ List.replicate a true ++ r) = E at hRn ⊢
+    generalize order (p ++ List.replicate a true ++ r) = n at ha ⊢
+    generalize 2 ^ p.length * (2 ^ a - 1) = QA at ha ⊢
+    generalize 3 ^ order p = T at ha ⊢
+    have hD : 1 ≤ D := by
+      rcases Nat.eq_zero_or_pos D with h | h
+      · subst h; simp at hRn; omega
+      · exact h
+    have g1 : D * (n * (M + 1) * T) < D * QA := Nat.mul_lt_mul_of_pos_left ha (by omega)
+    have g2 : n * (D + E) * T ≤ n * (D + M * D) * T :=
+      Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (by omega))
+    nlinarith [g1, g2]
+
 end AcceleratedCollatz

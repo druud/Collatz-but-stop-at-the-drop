@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: MIT
-import AcceleratedCollatz.Zeta.Best.Base
+import AcceleratedCollatz.Zeta.DropRatioMax.Base
 
 /-!
   The start parts (paper, Lemma 3.5). A key is a word of some Order without its final 0's
@@ -10,7 +10,7 @@ import AcceleratedCollatz.Zeta.Best.Base
   (`exists_of_key`): append n - w - 1 ones (`persistent_append_true`), then one more and 0's.
 -/
 
-namespace AcceleratedCollatz.Best
+namespace AcceleratedCollatz.DropRatioMax
 
 theorem order_replicate_true (i : ℕ) : order (List.replicate i true) = i := by
   simp [order]
@@ -80,4 +80,4 @@ theorem exists_of_key {p : List Bool} (hp : Persistent p) {n : ℕ}
       List.replicate (p2_of (order q + 1) - q.length - 1) false, by
     simp [complete, hq, List.append_assoc]⟩
 
-end AcceleratedCollatz.Best
+end AcceleratedCollatz.DropRatioMax

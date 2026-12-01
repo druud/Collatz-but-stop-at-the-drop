@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: MIT
-import AcceleratedCollatz.Zeta.Best.Base
+import AcceleratedCollatz.Zeta.DropRatioMax.Base
 
 /-!
   The meeting split (paper, Theorem C). Cut a word after a start part p (m letters, w ones) and
@@ -13,7 +13,7 @@ import AcceleratedCollatz.Zeta.Best.Base
   with `prefix_pow_of_admissible` for its hypothesis on p.
 -/
 
-namespace AcceleratedCollatz.Best
+namespace AcceleratedCollatz.DropRatioMax
 
 /-- The constant of the cut word. -/
 theorem rho_split (p t : List Bool) :
@@ -117,4 +117,4 @@ theorem admissible_split_iff (p v : List Bool)
       · simpa [order] using hp p.length (by omega) le_rfl
       · exact h1 l hl (by omega)
 
-end AcceleratedCollatz.Best
+end AcceleratedCollatz.DropRatioMax

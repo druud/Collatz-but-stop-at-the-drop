@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: MIT
-import AcceleratedCollatz.Zeta.Best.Base
+import AcceleratedCollatz.Zeta.DropRatioMax.Base
 import Mathlib.Algebra.Order.Field.Basic
 
 /-!
@@ -18,7 +18,7 @@ import Mathlib.Algebra.Order.Field.Basic
   (`cyclePoint_lt_ceiling`).
 -/
 
-namespace AcceleratedCollatz.Best
+namespace AcceleratedCollatz.DropRatioMax
 
 /-- The cycle point rho / (2^L - 3^n) of a word. -/
 def cyclePoint (s : List Bool) : ℚ := rho s / (2 ^ s.length - 3 ^ order s)
@@ -69,7 +69,8 @@ theorem drops_iff {s : List Bool} {x : ℕ} (hx : tBits x s.length = s)
     have hq : (tStep^[s.length] x : ℚ) < x := by nlinarith
     exact_mod_cast hq
 
-/-- Theorem A, the best: for two words of one length and one Order, the ratio is higher exactly
+/-- Theorem A, the DropRatioMax class id: for two words of one length and one Order, the ratio is
+    higher exactly
     when x*/x is. -/
 theorem ratio_lt_ratio_iff {s s' : List Bool} {x x' : ℕ} (hx : tBits x s.length = s)
     (hx' : tBits x' s'.length = s') (hx0 : 0 < x) (hx0' : 0 < x')
@@ -295,4 +296,4 @@ theorem cyclePoint_lt_ceiling {s : List Bool} (hA : Admissible s) (hn : 0 < orde
   linarith
 
 
-end AcceleratedCollatz.Best
+end AcceleratedCollatz.DropRatioMax

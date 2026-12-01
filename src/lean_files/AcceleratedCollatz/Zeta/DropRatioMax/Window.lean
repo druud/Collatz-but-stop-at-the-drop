@@ -1,20 +1,21 @@
 -- SPDX-License-Identifier: MIT
-import AcceleratedCollatz.Zeta.Best.Base
+import AcceleratedCollatz.Zeta.DropRatioMax.Base
 import Mathlib.Tactic.LinearCombination
 
 /-!
   The window (paper, Theorem B and Theorem 6.1). If a member x of the class of an admissible word
-  of Order n has T^L(x)/x > b/a, then x (2^L b - 3^n a) < R(n) a, with R(n) = `rhoMax n` the
-  constant of the wall word (`window`). The paper states it for the drop ratio drop(x)/x of a
+  of Order n has T^L(x)/x > b/a, then x (2^L b - 3^n a) < rho_max(n) a, with
+  rho_max(n) = `rhoMax n` the constant of the wall word (`window`).
+  The paper states it for the drop ratio drop(x)/x of a
   class id; here the ratio is b/a, stated as b x < a T^L(x), so a may be any
   natural number; with b/a the ratio of a class id of the Order, this is the window of the search.
-  With the lower wall rho ≥ 3^n - 2^n the window of a start y is at most R(n) y / (3^n - 2^n)
-  (`window_seed`); with R(n) ≤ n 3^(n-1) that gives 2x < n y for n ≥ 3 (`window_seed_half`),
-  and the share of s_0 is at least 2/n of
-  the best's (`share_ratio_ge`).
+  With the lower wall rho ≥ 3^n - 2^n the window of a start y is at most
+  rho_max(n) y / (3^n - 2^n) (`window_seed`); with rho_max(n) ≤ n 3^(n-1) that gives 2x < n y
+  for n ≥ 3 (`window_seed_half`), and the share of s_0 is at least 2/n of the DropRatioMax
+  class id's (`share_ratio_ge`).
 -/
 
-namespace AcceleratedCollatz.Best
+namespace AcceleratedCollatz.DropRatioMax
 
 /-- Theorem B: a start with a ratio above b/a lies inside the window. -/
 theorem window {s : List Bool} (hA : Admissible s) {x a b : ℕ} (hx : tBits x s.length = s)
@@ -35,9 +36,11 @@ theorem window {s : List Bool} (hA : Admissible s) {x a b : ℕ} (hx : tBits x s
   have h3 : (a : ℤ) * rho s ≤ a * rhoMax (order s) := mul_le_mul_of_nonneg_left hR (by positivity)
   nlinarith
 
-/-- Corollary 6.2 (where the best lies): a member x of a class of Order n with a higher ratio than a
-    member y of a class of Order n has x (3^n - 2^n) < R(n) y. With y the smallest start s_0 of the
-    Order: the best is below s_0 R(n) / (3^n - 2^n). -/
+/-- Corollary 6.2 (where the DropRatioMax class id lies): a member x of a class of Order n with a
+    higher ratio than a
+    member y of a class of Order n has x (3^n - 2^n) < rho_max(n) y. With y the smallest start s_0
+    of the
+    Order: the DropRatioMax class id is below s_0 rho_max(n) / (3^n - 2^n). -/
 theorem window_seed {s t : List Bool} (hs : Admissible s) (ht : Admissible t)
     (ho : order t = order s) {x y : ℕ} (hx : tBits x t.length = t) (hy : tBits y s.length = s)
     (h : tStep^[s.length] y * x < y * tStep^[t.length] x) :
@@ -67,7 +70,8 @@ theorem two_pow_le_three_pow_pred {n : ℕ} (hn : 3 ≤ n) : 2 ^ n ≤ 3 ^ (n - 
     omega
 
 /-- Corollary 6.2, the second bound: a member x of a class of Order n ≥ 3 with a higher ratio than a
-    member y of a class of Order n has 2x < n y. With y = s_0: the best c* < n s_0 / 2. -/
+    member y of a class of Order n has 2x < n y. With y = s_0: the DropRatioMax class id c* < n s_0
+    / 2. -/
 theorem window_seed_half {s t : List Bool} (hs : Admissible s) (ht : Admissible t)
     (ho : order t = order s) (hn : 3 ≤ order s) {x y : ℕ} (hx : tBits x t.length = t)
     (hy : tBits y s.length = s) (h : tStep^[s.length] y * x < y * tStep^[t.length] x) :
@@ -133,7 +137,8 @@ theorem tie_rho {s t : List Bool} (hl : s.length = t.length) (ho : order s = ord
 
 /-- Remark 2.10 (ties), the divisibility: a start x tying y (as in `tie_rho`, y > 0) is a
     multiple of
-    u = y / gcd(y, rho t). So the ties of the best c* are among the multiples of c*/gcd(c*, rho*)
+    u = y / gcd(y, rho t). So the ties of the DropRatioMax class id c* are among the multiples of
+    c*/gcd(c*, rho*)
     below the window (`window`, non-strict). -/
 theorem tie_dvd {s t : List Bool} (hl : s.length = t.length) (ho : order s = order t) {x y : ℕ}
     (hx : tBits x s.length = s) (hy : tBits y t.length = t) (hy0 : 0 < y)
@@ -148,4 +153,4 @@ theorem tie_dvd {s t : List Bool} (hl : s.length = t.length) (ho : order s = ord
     Nat.div_mul_cancel (Nat.gcd_dvd_right y (rho t)), ← hr]
   exact Dvd.intro_left _ rfl
 
-end AcceleratedCollatz.Best
+end AcceleratedCollatz.DropRatioMax

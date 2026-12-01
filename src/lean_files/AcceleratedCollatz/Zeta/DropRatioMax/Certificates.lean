@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: MIT
-import AcceleratedCollatz.Zeta.Best.Window
-import AcceleratedCollatz.Zeta.Best.CertData
+import AcceleratedCollatz.Zeta.DropRatioMax.Window
+import AcceleratedCollatz.Zeta.DropRatioMax.CertData
 import Mathlib.Data.Nat.Log
 
 /-!
@@ -15,7 +15,7 @@ import Mathlib.Data.Nat.Log
   (`scripts/boo_scan.cpp`, `scripts/boo.py`), which is not checked in Lean.
 -/
 
-namespace AcceleratedCollatz.Best
+namespace AcceleratedCollatz.DropRatioMax
 
 /-- One pass over the first l steps of c: (T^l(c), 3^(ones so far), 2^m < 3^(ones of the first
     m steps) for every 1 ≤ m ≤ l). -/
@@ -63,7 +63,7 @@ theorem scan_spec (c l : ℕ) :
         subst hm
         exact hok'.2
 
-/-- R(n), with the kernel's own base 2 logarithm. -/
+/-- rho_max(n), with the kernel's own base 2 logarithm. -/
 def wallC : ℕ → ℕ
   | 0 => 0
   | o + 1 => 3 * wallC o + 2 ^ Nat.log2 (3 ^ o)
@@ -166,4 +166,4 @@ theorem certRows_ok : ∀ r ∈ certRows, RowOk r.1 r.2.1 r.2.2.1 r.2.2.2 := by
 theorem cert_rows : ∀ r ∈ certRows, Cert r.1 r.2.1 r.2.2.1 r.2.2.2 :=
   fun r hr => cert_of_rowOk (certRows_ok r hr)
 
-end AcceleratedCollatz.Best
+end AcceleratedCollatz.DropRatioMax

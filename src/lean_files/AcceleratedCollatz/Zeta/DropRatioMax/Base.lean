@@ -9,7 +9,8 @@ import AcceleratedCollatz.TCongruenceSplit
 import AcceleratedCollatz.TAttrs
 
 /-!
-  The base of the best of the Order (`AcceleratedCollatz.Best`): the series' statements in the
+  The base of the DropRatioMax class id of the Order (`AcceleratedCollatz.DropRatioMax`): the
+  series' statements in the
   terms of the paper. The words are `List Bool`
   (true = an odd step), `order` counts the ones, `tStep` is T, `tBits x L` is the word of the
   first L steps of x, `rho` the constant of a word and `rhoMax n` the constant of the wall word
@@ -21,7 +22,7 @@ import AcceleratedCollatz.TAttrs
   (`admissible_iff_pow`).
 -/
 
-namespace AcceleratedCollatz.Best
+namespace AcceleratedCollatz.DropRatioMax
 
 /-- Lemma 2.2 (Terras): 2^L T^L(x) = 3^n x + rho for the word of x's first L steps. -/
 theorem affine (L x : ℕ) :
@@ -63,7 +64,7 @@ theorem admissible_iff_pow (s : List Bool) :
 theorem admissible_length' (s : List Bool) (hA : Admissible s) : s.length = p2_of (order s) :=
   admissible_length s hA
 
-/-- Theorem 3.2 (Terras), the wall: rho ≤ R(n). -/
+/-- Theorem 3.2 (Terras), the wall: rho ≤ rho_max(n). -/
 theorem rho_le_wall {s : List Bool} (hA : Admissible s) : rho s ≤ rhoMax (order s) :=
   rho_le_rhoMax hA
 
@@ -82,7 +83,7 @@ theorem rho_eq_lower_iff (s : List Bool) :
       ∃ k, s = List.replicate (order s) true ++ List.replicate k false :=
   rho_add_eq_three_pow_iff s
 
-/-- R(n) = sum over m < n of 3^(n-1-m) 2^(p2(m)-1). -/
+/-- rho_max(n) = sum over m < n of 3^(n-1-m) 2^(p2(m)-1). -/
 theorem wall_eq_sum (n : ℕ) :
     rhoMax n = ∑ m ∈ Finset.range n, 3 ^ (n - 1 - m) * 2 ^ (p2_of m - 1) :=
   rhoMax_eq_sum n
@@ -92,7 +93,7 @@ theorem two_pow_p2_sub_one_le (m : ℕ) : 2 ^ (p2_of m - 1) ≤ 3 ^ m := by
   rw [p2_of, Nat.add_sub_cancel]
   exact Nat.pow_log_le_self 2 (by positivity)
 
-/-- Proposition 3.4, the wall from above: R(n) ≤ n 3^(n-1). -/
+/-- Proposition 3.4, the wall from above: rho_max(n) ≤ n 3^(n-1). -/
 theorem rhoMax_le_mul (n : ℕ) : rhoMax n ≤ n * 3 ^ (n - 1) := by
   rw [wall_eq_sum]
   calc ∑ m ∈ Finset.range n, 3 ^ (n - 1 - m) * 2 ^ (p2_of m - 1)
@@ -111,4 +112,4 @@ theorem rhoMax_le_mul (n : ℕ) : rhoMax n ≤ n * 3 ^ (n - 1) := by
 theorem two_pow_lt_three_pow_iff' (k n : ℕ) (hn : 1 ≤ n) : 2 ^ k < 3 ^ n ↔ k < p2_of n :=
   two_pow_lt_three_pow_iff k n hn
 
-end AcceleratedCollatz.Best
+end AcceleratedCollatz.DropRatioMax

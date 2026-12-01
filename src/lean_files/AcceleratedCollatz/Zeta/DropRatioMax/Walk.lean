@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: MIT
-import AcceleratedCollatz.Zeta.Best.Base
+import AcceleratedCollatz.Zeta.DropRatioMax.Base
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.List.GetD
 import Mathlib.Algebra.BigOperators.Intervals
@@ -11,12 +11,13 @@ import Mathlib.Algebra.BigOperators.Intervals
   * `congruence`: x ≡ -rho · 3^(-n) (mod 2^L) for every x of the class of a word.
   * `rho_eq_sum`: rho = Σ_l e_l 3^(n - q_l) 2^l, with n - q_l the ones after letter l.
   * `walk`: rho - λ c = Σ_l 2^l (e_l 3^(n - q_l) - λ t_l), t_l the bits of c < 2^L.
-  * `tail_bound`: below a prefix p (j ones), rho ≤ 3^(n-j) rho_p + (R(n) - 3^(n-j) R(j)), stated
-    without subtraction; R(n) - 3^(n-j) R(j) is the sum of the wall terms of the ones after j.
+  * `tail_bound`: below a prefix p (j ones),
+    rho ≤ 3^(n-j) rho_p + (rho_max(n) - 3^(n-j) rho_max(j)), stated without subtraction;
+    rho_max(n) - 3^(n-j) rho_max(j) is the sum of the wall terms of the ones after j.
   * `window_prefix`: the window for every member x ≥ r of the class below a prefix.
 -/
 
-namespace AcceleratedCollatz.Best
+namespace AcceleratedCollatz.DropRatioMax
 
 /-- Lemma 2.4: every x of the class of s has x ≡ -rho · (3^n)⁻¹ modulo 2^L. -/
 theorem congruence {s : List Bool} {x : ℕ} (hx : tBits x s.length = s) :
@@ -133,7 +134,7 @@ theorem tail_bound_of_steps (p t : List Bool)
       nlinarith
 
 /-- Corollary 3.3, the tail bound: for an admissible word p ++ t,
-    rho + 3^(n-j) R(j) ≤ 3^(n-j) rho_p + R(n), with j = order p and n - j = order t. -/
+    rho + 3^(n-j) R(j) ≤ 3^(n-j) rho_p + rho_max(n), with j = order p and n - j = order t. -/
 theorem tail_bound {p t : List Bool} (hA : Admissible (p ++ t)) :
     rho (p ++ t) + 3 ^ order t * rhoMax (order p) ≤
       3 ^ order t * rho p + rhoMax (order (p ++ t)) := by
@@ -141,7 +142,7 @@ theorem tail_bound {p t : List Bool} (hA : Admissible (p ++ t)) :
   exact tail_bound_of_steps p t (admissible_step_le hA)
 
 /-- Theorem 6.1, below a prefix: a member x ≥ r of the class of an admissible word p ++ t with a
-    ratio above b/a satisfies r (2^L b - 3^n a) < (3^(n-j) rho_p + R(n) - 3^(n-j) R(j)) a. -/
+    ratio above b/a satisfies r (2^L b - 3^n a) < (3^(n-j) rho_p + rho_max(n) - 3^(n-j) R(j)) a. -/
 theorem window_prefix {p t : List Bool} (hA : Admissible (p ++ t)) {x r a b : ℕ}
     (hx : tBits x (p ++ t).length = p ++ t) (hrx : r ≤ x)
     (hgap : 3 ^ order (p ++ t) * a < 2 ^ (p ++ t).length * b)
@@ -171,4 +172,4 @@ theorem window_prefix {p t : List Bool} (hA : Admissible (p ++ t)) {x r a b : �
     mul_le_mul_of_nonneg_right hrx' (by linarith)
   nlinarith
 
-end AcceleratedCollatz.Best
+end AcceleratedCollatz.DropRatioMax

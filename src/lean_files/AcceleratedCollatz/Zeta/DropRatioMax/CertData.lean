@@ -3,12 +3,14 @@ import Mathlib.Data.Nat.Notation
 
 /-!
   The certificate rows (n, c, d, W) of `data/best_cert_378.txt`, Orders 1..378; written by
-  `scripts/cert_lean.py`, not by hand. Checked in `AcceleratedCollatz.Zeta.Best.Certificates`.
+  `scripts/cert_lean.py`, not by hand. Checked in
+  `AcceleratedCollatz.Zeta.DropRatioMax.Certificates`.
 -/
 
-namespace AcceleratedCollatz.Best
+namespace AcceleratedCollatz.DropRatioMax
 
-/-- The rows (n, c, d, W): c the best of Order n as found by the search, d its drop value,
+/-- The rows (n, c, d, W): c the DropRatioMax class id of Order n as found by the search, d its drop
+    value,
     W the window bound. -/
 def certRows : List (ℕ × ℕ × ℕ × ℕ) := [
   (1, 5, 4, 5),
@@ -390,4 +392,4 @@ def certRows : List (ℕ × ℕ × ℕ × ℕ) := [
   (377, 17024961858663, 12298772550418, 546715684815492),
   (378, 45451163871559, 24625320657779, 886522563681567)]
 
-end AcceleratedCollatz.Best
+end AcceleratedCollatz.DropRatioMax

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: MIT
-import AcceleratedCollatz.Zeta.Best.Base
+import AcceleratedCollatz.Zeta.DropRatioMax.Base
 import Mathlib.Algebra.Order.Field.Basic
 
 /-!
@@ -11,7 +11,7 @@ import Mathlib.Algebra.Order.Field.Basic
   strictly raises the ratio (`step_lt`): from any start the steps reach λ* in finitely many.
 -/
 
-namespace AcceleratedCollatz.Best
+namespace AcceleratedCollatz.DropRatioMax
 
 variable {ι : Type*} (S : Finset ι) (hS : S.Nonempty) (num den : ι → ℚ)
 
@@ -69,4 +69,4 @@ theorem step_lt (hden : ∀ i ∈ S, 0 < den i) {i j : ι} (hj : j ∈ S)
   rw [lt_div_iff₀ (hden j hj)]
   linarith
 
-end AcceleratedCollatz.Best
+end AcceleratedCollatz.DropRatioMax
