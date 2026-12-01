@@ -18,9 +18,9 @@ svg text { fill:currentColor; }
 <body>
 <header>
   <label>Max Order <input id="n" type="number" min="1" max="10" value="6" style="width:3.5em"></label>
-  <label>Best of Order
+  <label>Mark per Order
     <select id="best">
-      <option value="ratio">Highest ratio</option>
+      <option value="ratio">DropRatioMax</option>
       <option value="minr">Smallest start value</option>
       <option value="none">None</option>
     </select></label>
@@ -127,8 +127,8 @@ function draw() {
   s.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="Helvetica, Arial, sans-serif">`);
   s.push(`<text x="16" y="22" font-size="15">Drop words of Orders 1 to ${N} as one tree: ${split !== '01' ? 'at each split the side with ' + (split === 'more' ? 'more' : 'fewer') + ' leaves first' : rect ? (land ? '0 straight down, 1 to the right' : '0 straight on, 1 down') : (land ? '0 left, 1 right' : '0 up, 1 down')}; a leaf is a drop word (3^m &lt; 2^L)</text>`);
   if (best.size) s.push(land
-    ? `<line x1="${P0}" y1="${bx - 16}" x2="${span - 20}" y2="${bx - 16}" stroke="#bbb"/><text x="${P0}" y="${bx}" font-size="12" fill="#888" transform="rotate(90 ${P0} ${bx})">best of Order</text>`
-    : `<line x1="${bx - 16}" y1="${P0}" x2="${bx - 16}" y2="${span - 20}" stroke="#bbb"/><text x="${bx}" y="${P0 + 12}" font-size="12" fill="#888">best of Order</text>`);
+    ? `<line x1="${P0}" y1="${bx - 16}" x2="${span - 20}" y2="${bx - 16}" stroke="#bbb"/><text x="${P0}" y="${bx}" font-size="12" fill="#888" transform="rotate(90 ${P0} ${bx})">${how === 'ratio' ? 'DropRatioMax' : 'smallest start'}</text>`
+    : `<line x1="${bx - 16}" y1="${P0}" x2="${bx - 16}" y2="${span - 20}" stroke="#bbb"/><text x="${bx}" y="${P0 + 12}" font-size="12" fill="#888">${how === 'ratio' ? 'DropRatioMax' : 'smallest start'}</text>`);
   for (let d = 1; d <= D; d++) {
     const p = PD + (d - 1) * SD;
     s.push(land ? `<text x="16" y="${p + 4}" font-size="11" fill="#888">${d}</text>`
@@ -173,7 +173,7 @@ function draw() {
                   : `<circle cx="${lab + w / 2}" cy="${q}" r="${r}" fill="none" stroke="${c}" stroke-width="1.2"/>`);
       // ratio c'/r1 to 4 decimals, rounded with integers only
       const k = (20000n * nd.c1 + nd.r1) / (2n * nd.r1);
-      s.push(T(bx, `${nd.m}-best: ${nd.r1} &#8594; ${nd.c1}, ratio ${k / 10000n}.${String(k % 10000n).padStart(4, '0')}`, `fill="${c}" font-weight="bold"`));
+      s.push(T(bx, `${nd.m}: ${nd.r1} &#8594; ${nd.c1}, ratio ${k / 10000n}.${String(k % 10000n).padStart(4, '0')}`, `fill="${c}" font-weight="bold"`));
     }
   }
   s.push('</svg>');

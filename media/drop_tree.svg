@@ -287,15 +287,15 @@
 <circle cx="398" cy="1203.0" r="3" fill="#444"/>
 <circle cx="76" cy="70.0" r="5" fill="#c0392b"/>
 <text x="500" y="74.0" font-size="12" fill="#c0392b"><tspan font-weight="bold">1</tspan>  10  1 mod 4  &#8594; 3 i + 1</text>
-<text x="760" y="74.0" font-size="12" fill="#c0392b" font-weight="bold">best: 5 &#8594; 4, gap 1/5</text>
+<text x="760" y="74.0" font-size="12" fill="#c0392b" font-weight="bold">DropRatioMax: 5 &#8594; 4, gap 1/5</text>
 <line x1="82" y1="70.0" x2="496" y2="70.0" stroke="#c0392b" stroke-width="0.6" stroke-dasharray="1,3"/>
 <circle cx="168" cy="92.0" r="5" fill="#d35400"/>
 <text x="500" y="96.0" font-size="12" fill="#d35400"><tspan font-weight="bold">2</tspan>  1100  3 mod 16  &#8594; 9 i + 2</text>
-<text x="760" y="96.0" font-size="12" fill="#d35400" font-weight="bold">best: 3 &#8594; 2, gap 1/3</text>
+<text x="760" y="96.0" font-size="12" fill="#d35400" font-weight="bold">DropRatioMax: 3 &#8594; 2, gap 1/3</text>
 <line x1="174" y1="92.0" x2="496" y2="92.0" stroke="#d35400" stroke-width="0.6" stroke-dasharray="1,3"/>
 <circle cx="214" cy="114.0" r="5" fill="#b7950b"/>
 <text x="500" y="118.0" font-size="12" fill="#b7950b"><tspan font-weight="bold">3</tspan>  11010  11 mod 32  &#8594; 27 i + 10</text>
-<text x="760" y="118.0" font-size="12" fill="#b7950b" font-weight="bold">best: 11 &#8594; 10, gap 1/11</text>
+<text x="760" y="118.0" font-size="12" fill="#b7950b" font-weight="bold">DropRatioMax: 11 &#8594; 10, gap 1/11</text>
 <line x1="220" y1="114.0" x2="496" y2="114.0" stroke="#b7950b" stroke-width="0.6" stroke-dasharray="1,3"/>
 <circle cx="306" cy="136.0" r="5" fill="#1e8449"/>
 <text x="500" y="140.0" font-size="12" fill="#1e8449"><tspan font-weight="bold">4</tspan>  1101100  59 mod 128  &#8594; 81 i + 38</text>
@@ -315,7 +315,7 @@
 <line x1="358" y1="246.0" x2="496" y2="246.0" stroke="#1f618d" stroke-width="0.6" stroke-dasharray="1,3"/>
 <circle cx="444" cy="268.0" r="5" fill="#7d3c98"/>
 <text x="500" y="272.0" font-size="12" fill="#7d3c98"><tspan font-weight="bold">6</tspan>  1101110100  347 mod 1024  &#8594; 729 i + 248</text>
-<text x="760" y="272.0" font-size="12" fill="#7d3c98" font-weight="bold">best: 347 &#8594; 248, gap 99/347</text>
+<text x="760" y="272.0" font-size="12" fill="#7d3c98" font-weight="bold">DropRatioMax: 347 &#8594; 248, gap 99/347</text>
 <line x1="450" y1="268.0" x2="496" y2="268.0" stroke="#7d3c98" stroke-width="0.6" stroke-dasharray="1,3"/>
 <line x1="444" y1="290.0" x2="468" y2="290.0" stroke="#999" stroke-dasharray="3,3"/>
 <text x="474" y="294.0" font-size="11" fill="#888">1101110101...  Order &gt; 6</text>
@@ -335,7 +335,7 @@
 <line x1="220" y1="422.0" x2="496" y2="422.0" stroke="#b7950b" stroke-width="0.6" stroke-dasharray="1,3"/>
 <circle cx="306" cy="444.0" r="5" fill="#1e8449"/>
 <text x="500" y="448.0" font-size="12" fill="#1e8449"><tspan font-weight="bold">4</tspan>  1110100  7 mod 128  &#8594; 81 i + 5</text>
-<text x="760" y="448.0" font-size="12" fill="#1e8449" font-weight="bold">best: 7 &#8594; 5, gap 2/7</text>
+<text x="760" y="448.0" font-size="12" fill="#1e8449" font-weight="bold">DropRatioMax: 7 &#8594; 5, gap 2/7</text>
 <line x1="312" y1="444.0" x2="496" y2="444.0" stroke="#1e8449" stroke-width="0.6" stroke-dasharray="1,3"/>
 <circle cx="352" cy="466.0" r="5" fill="#1f618d"/>
 <text x="500" y="470.0" font-size="12" fill="#1f618d"><tspan font-weight="bold">5</tspan>  11101010  199 mod 256  &#8594; 243 i + 190</text>
@@ -349,7 +349,7 @@
 <text x="428" y="536.0" font-size="11" fill="#888">111010111...  Order &gt; 6</text>
 <circle cx="352" cy="554.0" r="5" fill="#1f618d"/>
 <text x="500" y="558.0" font-size="12" fill="#1f618d"><tspan font-weight="bold">5</tspan>  11101100  39 mod 256  &#8594; 243 i + 38</text>
-<text x="760" y="558.0" font-size="12" fill="#1f618d" font-weight="bold">best: 39 &#8594; 38, gap 1/39</text>
+<text x="760" y="558.0" font-size="12" fill="#1f618d" font-weight="bold">DropRatioMax: 39 &#8594; 38, gap 1/39</text>
 <line x1="358" y1="554.0" x2="496" y2="554.0" stroke="#1f618d" stroke-width="0.6" stroke-dasharray="1,3"/>
 <circle cx="444" cy="576.0" r="5" fill="#7d3c98"/>
 <text x="500" y="580.0" font-size="12" fill="#7d3c98"><tspan font-weight="bold">6</tspan>  1110110100  423 mod 1024  &#8594; 729 i + 302</text>

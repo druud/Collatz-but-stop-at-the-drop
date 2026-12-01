@@ -55,7 +55,7 @@ svg text { fill:currentColor; }
  | evenly along the turn (one full turn halves the radius z times), and the last 1 ends at (d/c, 0).
  | Each 1 carries its share of the 0's (C36): a 1 at value x multiplies the radius by (3 + 1/x)/2^(L/n), a 0 changes
  | nothing: the path starts at (1, 0), runs along the unit circle and ends at d/c.
- | Looking glass: the whole picture magnified 4 to 1024 times about the end point of the best, which is moved to the
+ | Looking glass: the whole picture magnified 4 to 1024 times about the end point of the DropRatioMax word, which is moved to the
  | middle; line widths and dots keep their size.
  | The unit circle is drawn as large as is feasible: the radial scale bends there (see the rings, at powers of 2).
  | Words and ratios are exact (BigInt); only the drawing coordinates are floating point.
@@ -112,7 +112,7 @@ function draw() {
   if (!cur || cur.n !== n) { cur = wordsOf(n); cur.n = n; pinned = new Set(cur.words.filter(o => wantPins.has(String(o.c)))); wantPins = new Set(); }
   const { L, words } = cur, best = words[0];
   const wall = words.reduce((a, b) => (b.rho > a.rho ? b : a)), early = words.find(o => !o.core.includes('0')), small = words.reduce((a, b) => (b.c < a.c ? b : a));
-  const tags = [[best, VER, 'best'], [small, GRN, 'smallest start'], [early, ORA, 'ones first'], [wall, BLU, 'wall']];
+  const tags = [[best, VER, 'DropRatioMax'], [small, GRN, 'smallest start'], [early, ORA, 'ones first'], [wall, BLU, 'wall']];
   const marks = new Map(); for (const [o, col, lab] of tags) if (marks.has(o)) marks.get(o)[1] += ', ' + lab; else marks.set(o, [col, lab]);
   // angle after l letters, in turns. Share of S: a 0 goes straight inward, a 1 turns by the share of the word's S that it
   // earns: the angle is S_l / S = rho_l 3^(n-j) / rho, with rho_l = 2^l x_l - 3^j c (exact); one full turn in all.

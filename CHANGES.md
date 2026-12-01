@@ -5,6 +5,9 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_108
 
+- Lean: the modules of the best of the Order moved to `Zeta/DropRatioMax/`, namespace
+  `AcceleratedCollatz.DropRatioMax`; the pictures drop_tree.html, drop_turn.html and
+  drop_tree.svg say DropRatioMax.
 - Papers 3 (Draft: R_110) and zeta (Draft (22)): the best of the Order is now the DropRatioMax
   class id; DropRatioMin(n) and DropRatioMax(n), the least and largest drop ratio over the class
   ids of Order n, defined in the zeta paper; its R(n) is written rho_max(n), as in paper 3; the

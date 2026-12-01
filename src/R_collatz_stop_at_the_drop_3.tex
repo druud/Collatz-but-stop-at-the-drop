@@ -1088,7 +1088,7 @@ Orders (computed exactly).}
 \subsection*{The DropRatioMax class id: the cycle point}
 % C167 (26 Nov 2026): moved here from the zeta paper (its sections on the cycle point and the
 % search, Appendices A and B), in the terms of this paper. Lean names of this subsection and the
-% next two: namespace AcceleratedCollatz.Best (Appendix A).
+% next two: namespace AcceleratedCollatz.DropRatioMax (Appendix A).
 
 The largest $\rho$ also bounds where the DropRatioMax class id of an Order (Chapter~\ref{sec:tree}) can lie. For
 a word of Order $n$ and length $L$ with constant $\rho$ and class id $c$, \termhere{cyclepoint}let
@@ -1614,7 +1614,7 @@ $x = 100335611$ meets it at step $39$, before it drops ($164$ such odd $x$ below
 
 \subsection*{The DropRatioMax class id as a fractional program, and the meeting split}
 % C167 (26 Nov 2026): moved here from the zeta paper (its section on Dinkelbach and the meeting
-% split); Lean names in the namespace AcceleratedCollatz.Best.
+% split); Lean names in the namespace AcceleratedCollatz.DropRatioMax.
 
 By the cycle point (Chapter~\ref{sec:rhomax}) the DropRatioMax class id of Order $n$ maximizes $\rho/c$ over the words
 of the Order: a fractional program over a finite set. \termhere{lambdastar}Let
@@ -2010,7 +2010,7 @@ statements and theorems taken from the literature enter as named hypotheses
 (\lean{ClassDrops}, \lean{RulerGap}, \lean{RhinBound}, \lean{RhinInt}), and the range check of
 Chapter~\ref{sec:rhomax} as a hypothesis of the theorems that use it. Table~\ref{tab:lean3} lists the
 lean-files by chapter; the names of the \lean{PowDiff} files are in the namespace \lean{PowDiff},
-those of the two \lean{A349414} files, self-contained extracts, in namespaces of their file names. The \lean{Best} files, in \texttt{AcceleratedCollatz/Zeta/Best/}, are in the namespace \lean{AcceleratedCollatz.Best}; their words are lists of Booleans, a one for an odd step, and the DropRatioMax class ids themselves are script data, of which Lean checks the certificates. Chapter~\ref{sec:minimal} is computed, not formalized.
+those of the two \lean{A349414} files, self-contained extracts, in namespaces of their file names. The \lean{DropRatioMax} files, in \texttt{AcceleratedCollatz/Zeta/DropRatioMax/}, are in the namespace \lean{AcceleratedCollatz.DropRatioMax}; their words are lists of Booleans, a one for an odd step, and the DropRatioMax class ids themselves are script data, of which Lean checks the certificates. Chapter~\ref{sec:minimal} is computed, not formalized.
 
 \begin{table}[htbp]
 \centering
@@ -2031,7 +2031,7 @@ Ch. & lean-file & content \\
   \lean{PowDiffFar$\{$Bracket,Check,Nodes$\}$},
   \lean{PowDiffFar$\{$Low,Rhin$\}\{$1..4$\}$}
   & the lower side to $10^{60}$ and both sides to $10^{200}$, the differences $\lvert 2^i - 3^j \rvert$ (A014121, A363999) \\
-4, 5 & \lean{Best/$\{$Base,CyclePoint,\allowbreak Window,Walk,StartParts,\allowbreak Dinkelbach,MeetingSplit,\allowbreak Certificates,CertData$\}$}
+4, 5 & \lean{DropRatioMax/$\{$Base,CyclePoint,\allowbreak Window,Walk,StartParts,\allowbreak Dinkelbach,MeetingSplit,\allowbreak Certificates,CertData$\}$}
   & the DropRatioMax class id of the Order: the cycle point and its cycle, the ceiling, the window and the seed, ties, the certificates of Orders $1$ to $378$, Dinkelbach, the walk, the meeting split \\
 5 & \lean{TCongruenceSplit}, \lean{TPrefixBlockFail}, \lean{TGap$\{$Ratio,Record$\}$},
   \lean{TUpperRecord}, \lean{TA398772}, \lean{TEvenDrop}, \lean{TRhinSplit}, \lean{TGersonides}, \lean{TAffine}, \lean{TMersenne}, \lean{TMerge}, \lean{TRunDrop}
