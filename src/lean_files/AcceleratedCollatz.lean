@@ -13,6 +13,7 @@ import AcceleratedCollatz.TActive
 import AcceleratedCollatz.TAdmSet
 import AcceleratedCollatz.TAffine
 import AcceleratedCollatz.TAttrs
+import AcceleratedCollatz.TBackWalk
 import AcceleratedCollatz.TBinomial
 import AcceleratedCollatz.TBinomialRange
 import AcceleratedCollatz.TBisect
@@ -137,6 +138,7 @@ import AcceleratedCollatz.TRulerDeficit
 import AcceleratedCollatz.TRulerPair
 import AcceleratedCollatz.Zeta.Floor.TRowLength
 import AcceleratedCollatz.TRulerRecord
+import AcceleratedCollatz.TRunDrop
 import AcceleratedCollatz.TRunCoord
 import AcceleratedCollatz.TSieve
 import AcceleratedCollatz.TSmoothBetween
