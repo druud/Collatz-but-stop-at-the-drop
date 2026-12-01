@@ -5,6 +5,12 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_108
 
+- Lean: words with few runs of ones (`TRunDrop`): a word 1^a_1 0^b_1 ... 1^a_k 0^b_k with k <= 24
+  runs of ones (every a_j >= 1) drops at its class id from Order 64497107 on, given Rhin's
+  bound `RhinBound 1 14` (`runWord_drop`), and at every Order with the range check of
+  `classDropsAt_le_64497106` also (`runWord_drop_all`). The T-value after the first j runs is at
+  least 2^(a_j) - 1, which settles the word once 2^(P_j + a_j) > 96 L^14 3^(o_j)
+  (`drop_of_run_split`); if no run does, 5 (3 o_(j+1) + 5 beta) <= 8 (3 o_j + 5 beta) bounds the Order.
 - Lean: the back walk (`TBackWalk`): a word built from its end, letter by letter; letter 0 doubles
   the class id and keeps the end value N = T^|s|(c), letter 1 adds t 3^(order) to N with a digit
   t <= 2 (`tStep_iterate_classId_cons_true`), so N(s) = 1 + a base-3 numeral of these digits,
