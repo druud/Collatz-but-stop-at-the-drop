@@ -5,6 +5,9 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_108
 
+- Lean: a word that starts with a ones drops at its class id once n (L^14 + 1) < 2^a - 1, given
+  Rhin's bound alone, at every Order (`leadingRun_drop`, `TRunDrop`): class ids with about
+  15 log2 n trailing one-bits drop.
 - Paper 3 (Draft: R_109), Chapter 5, new subsection "Words with few runs of ones": every admissible
   word with at most 24 runs of ones drops at its class id, given Rhin's bound and the range check
   (`runWord_drop_all`); also in the first main result and in the Lean table (`TRunDrop`).
