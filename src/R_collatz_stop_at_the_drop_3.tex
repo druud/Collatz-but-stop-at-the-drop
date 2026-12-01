@@ -579,7 +579,7 @@
 \title{\textbf{Collatz, but stop at the drop}\\[0.5ex]
   \Large The game on the grid of $2^i 3^j$}
 \author{\textbf{Ruud H.G. van Tol}}
-\date{\textbf{Draft: R\_107}\\[8ex]
+\date{\textbf{Draft: R\_109}\\[8ex]
   {\small\copyright\ 2026 Ruud H.G. van Tol. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}  % on the public site as a draft; no date (user, 28 Oct 2026)
 
 \begin{document}
@@ -638,7 +638,9 @@ $d_{23}(n)\,c \le \rho_{\max}(n)$ drops (\lean{classDrops\_iff\_small\_rhoMax});
 $W(n) = \lfloor \rho_{\max}(n)/d_{23}(n) \rfloor$ gives it (\lean{classDropsAt\_of\_widthMax}), and $W(n)$, Terras's bound~\cite[Thm.~2.10]{Terras1976}, sets a new record exactly at the upper
 record Orders (\lean{upperRecord\_iff\_widthBoundMax}). With a range check of every
 $1 < x \le 294\,401\,822\,513\,350$, entered as a hypothesis, the width identity holds at
-every Order up to $64\,497\,106$ (\lean{classDropsAt\_le\_64497106}). The same bound gives the
+every Order up to $64\,497\,106$ (\lean{classDropsAt\_le\_64497106}); with Rhin's bound as well, every
+word with at most $24$ runs of ones drops at every Order (\lean{runWord\_drop\_all},
+Chapter~\ref{sec:congruence}). The same bound gives the
 window of the best of the Order: a class id $c$ of Order $n$ with $T^L(c)/c > g/h > 3^n/2^L$ has
 $c\,(2^L g - 3^n h) < \rho_{\max}(n)\,h$ (\lean{window}), and the best lies below $n\,s_0/2$ for
 $n \ge 3$, $s_0$ the smallest class id above $1$ (\lean{window\_seed\_half}).
@@ -1336,6 +1338,40 @@ only four words have no split that gives the drop: \bw{11010} and \bw{11100} (Or
 \bw{11110100} and \bw{11111000} (Order~$5$). All four have $3c + 1 > 2^L$, at Orders where
 $d_{23}$ is small ($5$ and $13$).
 
+\subsection*{Words with few runs of ones}
+% 1 Dec 2026 (C231, C235): the split at the start of a run of ones; Lean TRunDrop (C230).
+
+The split can also be taken where a run of ones begins, and there the second part gives a
+bound of its own. Write an admissible word of Order $n$ and length $L$ as
+$w = \bw{1}^{a_1}\bw{0}^{b_1} \cdots \bw{1}^{a_k}\bw{0}^{b_k}$ with every $a_j \ge 1$, so
+that $k$ is its number of runs of ones, and let $u_j$ be the part before the $j$-th run,
+of length $P_j$ and Order $o_j$. Three facts hold for every $j$.
+\begin{itemize}
+\item $\rho(w) \le k\,3^n$ and $\rho(u_j) \le k\,3^{o_j}$: by \lean{rho\_append} the $j$-th run adds at
+  most $3^{n - o_j}\,2^{P_j}$ to $\rho(w)$, and $2^{P_j} \le 3^{o_j}$, as $u_j$ is empty or a proper
+  prefix of an admissible word (\lean{rho\_runWord\_le}).
+\item $x_j = T^{P_j}(c)$ takes $a_j$ odd steps first, so $x_j \equiv -1 \pmod{2^{a_j}}$ and
+  $x_j \ge 2^{a_j} - 1$.
+\item $2^{P_j} x_j = 3^{o_j} c + \rho(u_j)$.
+\end{itemize}
+Together, with $2^L = d_{23} + 3^n$: if $k\,2^L 3^{o_j} < d_{23}\,2^{P_j}(2^{a_j} - 1)$ for some $j$,
+then $\rho(w) < d_{23}\,c$, the drop at $c$ (\lean{drop\_of\_run\_split}). Under Rhin's bound
+$3^n \le L^{14} d_{23}$ and with $k \le 24$, this holds as soon as $96\,L^{14}\,3^{o_j} < 2^{P_j + a_j}$.
+If it holds for no $j$, take $\beta = 14\lfloor \log_2 n \rfloor + 35$, so that $96\,L^{14} < 2^\beta$;
+with $3^5 < 2^8$ every run has $5(P_j + a_j) < 5\beta + 8\,o_j$, and as $o_j \le P_j$ and
+$o_{j+1} = o_j + a_j$,
+\[
+5\,(3\,o_{j+1} + 5\beta) \le 8\,(3\,o_j + 5\beta), \qquad\text{so}\qquad 5^k(3n + 5\beta) \le 8^k \cdot 5\beta .
+\]
+The Order is then bounded by a multiple of $\beta$, which grows only like $\log_2 n$. For
+$k \le 24$ the bound fails from Order $64\,497\,107$ on, and the Orders below are those of
+\lean{classDropsAt\_le\_64497106}. So, given Rhin's bound and the range check of
+Chapter~\ref{sec:rhomax}, every admissible word with at most $24$ runs of ones drops at its
+class id (\lean{runWord\_drop\_all}; from Order $64\,497\,107$ on Rhin's bound alone,
+\lean{runWord\_drop}). The number $24$ is set by that Order: each further run multiplies the
+bound by about $8/5$. Words with many short runs, the ones that stay close to the wall,
+are the words this bound cannot reach.
+
 \subsection*{The cycle points of the blocks}
 
 Measured on Orders $1$ to $18$: the class id of $w$ lies above the cycle point of every
@@ -1998,9 +2034,9 @@ Ch. & lean-file & content \\
 4, 5 & \lean{Best/$\{$Base,CyclePoint,\allowbreak Window,Walk,StartParts,\allowbreak Dinkelbach,MeetingSplit,\allowbreak Certificates,CertData$\}$}
   & the best of the Order: the cycle point and its cycle, the ceiling, the window and the seed, ties, the certificates of Orders $1$ to $378$, Dinkelbach, the walk, the meeting split \\
 5 & \lean{TCongruenceSplit}, \lean{TPrefixBlockFail}, \lean{TGap$\{$Ratio,Record$\}$},
-  \lean{TUpperRecord}, \lean{TA398772}, \lean{TEvenDrop}, \lean{TRhinSplit}, \lean{TGersonides}, \lean{TAffine}, \lean{TMersenne}, \lean{TMerge}
+  \lean{TUpperRecord}, \lean{TA398772}, \lean{TEvenDrop}, \lean{TRhinSplit}, \lean{TGersonides}, \lean{TAffine}, \lean{TMersenne}, \lean{TMerge}, \lean{TRunDrop}
   & $\rho$ of a concatenation, the bound of a split, the failure of the block statement, the gap ratio and its
-  records, the sieve of the record search, the upper record Orders, the even case, $3c + 1 \le 2^L$ under Rhin's bound, the powers of $2$ and $3$ that differ by $1$, the shift of a class, $2^k - 1$, merging paths \\
+  records, the sieve of the record search, the upper record Orders, the even case, $3c + 1 \le 2^L$ under Rhin's bound, the powers of $2$ and $3$ that differ by $1$, the shift of a class, $2^k - 1$, merging paths, words with at most $24$ runs of ones \\
 6 & \lean{TBisect}, \lean{TFloorSum}, \lean{TRecord$\{$Floor,Walk$\}$},
   \lean{TSmooth$\{$Program,ProgramConv,Rank$\}$}, \lean{TSternBrocotCert}
   & the A003586 program \\

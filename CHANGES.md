@@ -5,6 +5,9 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_108
 
+- Paper 3 (Draft: R_109), Chapter 5, new subsection "Words with few runs of ones": every admissible
+  word with at most 24 runs of ones drops at its class id, given Rhin's bound and the range check
+  (`runWord_drop_all`); also in the first main result and in the Lean table (`TRunDrop`).
 - Lean: words with few runs of ones (`TRunDrop`): a word 1^a_1 0^b_1 ... 1^a_k 0^b_k with k <= 24
   runs of ones (every a_j >= 1) drops at its class id from Order 64497107 on, given Rhin's
   bound `RhinBound 1 14` (`runWord_drop`), and at every Order with the range check of
