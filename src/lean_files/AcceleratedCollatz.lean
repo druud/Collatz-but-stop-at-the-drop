@@ -139,6 +139,8 @@ import AcceleratedCollatz.TRulerPair
 import AcceleratedCollatz.Zeta.Floor.TRowLength
 import AcceleratedCollatz.TRulerRecord
 import AcceleratedCollatz.TRunDrop
+import AcceleratedCollatz.TWordAlgebra
+import AcceleratedCollatz.TRunCycle
 import AcceleratedCollatz.TRunCoord
 import AcceleratedCollatz.TSieve
 import AcceleratedCollatz.TSmoothBetween
