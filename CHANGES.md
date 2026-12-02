@@ -5,6 +5,10 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_108
 
+- Lean: `TRunCycle`, runs against the rational cycle: a run of a ones after a prefix decides
+  the drop exactly when 2^a - 1 exceeds the cycle point where it starts; for n >= 2 some drop
+  word of Order n has no deciding run iff floor(rho_max(n)/d) >= 3, the wall word being one
+  (`runDecides_iff`, `firstWord_undecided`, `exists_undecided_iff`).
 - Lean: `TWordAlgebra`, the words in the algebra of two orthogonal idempotents e+, e- and a
   dual unit eps: a word is 3^n e+ + 2^L e- + rho eps, its split-complex part conjugated by
   1 + x* eps (x* the cycle point); a start x drops exactly when the eps coefficient of the
