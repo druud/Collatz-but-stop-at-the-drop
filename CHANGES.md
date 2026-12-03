@@ -5,6 +5,9 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_108
 
+- Lean: `TNearRoot`, any odd multiplier q >= 3: a staircase of Order n >= 2 in the 2,q lattice
+  has rho < n q^(n-1) <= (q+1)^n - q^n, so a cycle point x* >= 1 needs q^n < 2^L < (q+1)^n;
+  for q = 2^a - 1 and L = a n no staircase reaches d (`near_root`, `mersenne_shield`).
 - Lean: `TRunCycle`, runs against the rational cycle: a run of a ones after a prefix decides
   the drop exactly when 2^a - 1 exceeds the cycle point where it starts; for n >= 2 some drop
   word of Order n has no deciding run iff floor(rho_max(n)/d) >= 3, the wall word being one
