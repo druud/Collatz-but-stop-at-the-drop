@@ -141,6 +141,7 @@ import AcceleratedCollatz.TRulerRecord
 import AcceleratedCollatz.TRunDrop
 import AcceleratedCollatz.TWordAlgebra
 import AcceleratedCollatz.TRunCycle
+import AcceleratedCollatz.TNearRoot
 import AcceleratedCollatz.TRunCoord
 import AcceleratedCollatz.TSieve
 import AcceleratedCollatz.TSmoothBetween
