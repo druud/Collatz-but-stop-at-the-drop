@@ -12,7 +12,9 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
   (`step_oo`, ...); at q = 3, j = 2 keeps (3, 2) along the first run and gives (3, 1) at its end,
   which with 2^(r+2) <= 3^r iff r >= 4 forces a first run of at least 4; in the affine group over
   Q the cycle condition is the twisted conjugacy g1 = H o g2 o H, H(y) = q y + j A
-  (`twisted_conj_iff`).
+  (`twisted_conj_iff`); the junction congruences j 2^b = 2^(k_h) mod q, j even iff the second half
+  starts odd, and at q = 3 an odd j is 1 mod 4 (`junction_mod_q`, `junction_parity`,
+  `junction_mod_four`).
 - Lean: `TNearRoot`, any odd multiplier q >= 3: a staircase of Order n >= 2 in the 2,q lattice
   has rho < n q^(n-1) <= (q+1)^n - q^n, so a cycle point x* >= 1 needs q^n < 2^L < (q+1)^n;
   for q = 2^a - 1 and L = a n no staircase reaches d (`near_root`, `mersenne_shield`).
