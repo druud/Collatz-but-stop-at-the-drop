@@ -91,6 +91,7 @@ import AcceleratedCollatz.TGapRatio
 import AcceleratedCollatz.TGapRecord
 import AcceleratedCollatz.TGridOrder
 import AcceleratedCollatz.TGridOrderQ
+import AcceleratedCollatz.TJunction
 import AcceleratedCollatz.TLastRecordsQ
 import AcceleratedCollatz.TLex
 import AcceleratedCollatz.TMarkerPoint
