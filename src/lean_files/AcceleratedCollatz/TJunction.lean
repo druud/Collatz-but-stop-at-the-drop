@@ -21,6 +21,11 @@ import Mathlib.Tactic
   * `twisted_conj_iff`: in the affine group over ℚ, with H(y) = q y + j A, g₁ (the first half)
     and g₂ (the second half), slope g₁ = q² slope g₂ and g₁(Y) = H(Y): Y is on the cycle,
     g₂(H(Y)) = Y, exactly when g₁ = H ∘ g₂ ∘ H.
+  * With rho1 = Σ_(m ≤ h) q^(h-m) 2^(k m) (k 0 = 0) and rho2 = Σ_(m ≤ h-2) q^(h-2-m) 2^(k' m), a
+    cycle has rho1 - q rho2 = j P, P = 2^b + q^h. `junction_mod_q`: j 2^b = 2^(k h) mod q, so
+    j = 2^(-t) mod q, t = b - k h. `junction_parity`: j is even exactly when the second half
+    starts odd (k' 0 = 0). `junction_mod_four`: at q = 3 an odd j (k 1 = 1 and the even start
+    k' 0 = 1 forced) is 1 mod 4.
 -/
 
 namespace AcceleratedCollatz.Junction
@@ -136,5 +141,115 @@ theorem twisted_conj_iff (g₁ g₂ : Aff) (q j A Y : ℚ) (hq : q ≠ 0) (hs : 
     simp only [Aff.comp] at h1
     have : q * (g₂.s * (q * Y + j * A) + g₂.t) = q * Y := by linear_combination h1
     exact mul_left_cancel₀ hq this
+
+/-! The junction congruences, from the halves' sums. -/
+
+/-- The first half: rho1 = Σ_(m ≤ h) q^(h-m) 2^(k m). -/
+def rho1 (q : ℤ) (h : ℕ) (k : ℕ → ℕ) : ℤ := ∑ m ∈ Finset.range (h + 1), q ^ (h - m) * 2 ^ k m
+
+/-- The second half: rho2 = Σ_(m ≤ h-2) q^(h-2-m) 2^(k' m). -/
+def rho2 (q : ℤ) (h : ℕ) (k' : ℕ → ℕ) : ℤ := ∑ m ∈ Finset.range (h - 1), q ^ (h - 2 - m) * 2 ^ k' m
+
+/-- The mod q rule: j 2^b = 2^(k h) mod q. -/
+theorem junction_mod_q (q j : ℤ) (h b : ℕ) (k k' : ℕ → ℕ) (hh : 1 ≤ h)
+    (hc : rho1 q h k - q * rho2 q h k' = j * (2 ^ b + q ^ h)) :
+    q ∣ j * 2 ^ b - 2 ^ k h := by
+  have hs : rho1 q h k = (∑ m ∈ Finset.range h, q ^ (h - m) * 2 ^ k m) + 2 ^ k h := by
+    rw [rho1, Finset.sum_range_succ, Nat.sub_self, pow_zero, one_mul]
+  have hd : q ∣ ∑ m ∈ Finset.range h, q ^ (h - m) * 2 ^ k m := by
+    apply Finset.dvd_sum
+    intro m hm
+    have : h - m ≠ 0 := by have := Finset.mem_range.mp hm; omega
+    exact Dvd.dvd.mul_right (dvd_pow_self q this) _
+  have hq : q ∣ q ^ h := dvd_pow_self q (by omega)
+  have : j * 2 ^ b - 2 ^ k h
+      = (∑ m ∈ Finset.range h, q ^ (h - m) * 2 ^ k m) - q * rho2 q h k' - j * q ^ h := by
+    rw [hs] at hc; linear_combination -hc
+  rw [this]
+  exact dvd_sub (dvd_sub hd (dvd_mul_right q _)) (Dvd.dvd.mul_left hq j)
+
+/-- The parity rule: with k 0 = 0 < k 1 < .. and k' increasing, j is even exactly when the
+  second half starts odd (k' 0 = 0). -/
+theorem junction_parity (q j : ℤ) (h b : ℕ) (k k' : ℕ → ℕ) (hq : Odd q) (hh : 2 ≤ h)
+    (hb : 1 ≤ b)
+    (hk0 : k 0 = 0) (hk : ∀ m, 1 ≤ m → 1 ≤ k m) (hk' : ∀ m, 1 ≤ m → 1 ≤ k' m)
+    (hc : rho1 q h k - q * rho2 q h k' = j * (2 ^ b + q ^ h)) :
+    Even j ↔ k' 0 = 0 := by
+  obtain ⟨n, rfl⟩ : ∃ n, h = n + 2 := ⟨h - 2, by omega⟩
+  have h1 : ∃ X, rho1 q (n + 2) k = q ^ (n + 2) + 2 * X := by
+    have hd : (2 : ℤ) ∣ ∑ m ∈ Finset.range (n + 2), q ^ (n + 2 - (m + 1)) * 2 ^ k (m + 1) := by
+      apply Finset.dvd_sum; intro m _
+      exact Dvd.dvd.mul_left (dvd_pow_self 2 (by have := hk (m + 1) (by omega); omega)) _
+    obtain ⟨X, hX⟩ := hd
+    refine ⟨X, ?_⟩
+    rw [rho1, Finset.sum_range_succ', hX, hk0]; simp; ring
+  have h2 : ∃ Y, rho2 q (n + 2) k' = q ^ n * 2 ^ k' 0 + 2 * Y := by
+    have hd : (2 : ℤ) ∣ ∑ m ∈ Finset.range n, q ^ (n + 2 - 2 - (m + 1)) * 2 ^ k' (m + 1) := by
+      apply Finset.dvd_sum; intro m _
+      exact Dvd.dvd.mul_left (dvd_pow_self 2 (by have := hk' (m + 1) (by omega); omega)) _
+    obtain ⟨Y, hY⟩ := hd
+    refine ⟨Y, ?_⟩
+    rw [rho2, show n + 2 - 1 = n + 1 by omega, Finset.sum_range_succ', hY]; simp; ring
+  obtain ⟨X, hX⟩ := h1
+  obtain ⟨Y, hY⟩ := h2
+  rw [hX, hY] at hc
+  have hP : Odd ((2 : ℤ) ^ b + q ^ (n + 2)) := by
+    have : Even ((2 : ℤ) ^ b) := (Int.even_pow' (by omega)).mpr even_two
+    exact this.add_odd (hq.pow)
+  have hj : Even j ↔ Even (j * (2 ^ b + q ^ (n + 2))) := by
+    rw [Int.even_mul]; constructor
+    · exact Or.inl
+    · rintro (h | h)
+      · exact h
+      · exact absurd h (Int.not_even_iff_odd.mpr hP)
+  rw [hj, ← hc]
+  have hqn : Odd (q ^ n) := hq.pow
+  rcases Nat.eq_zero_or_pos (k' 0) with h0 | h0
+  · simp only [h0, pow_zero, mul_one, iff_true]
+    have : q ^ (n + 2) + 2 * X - q * (q ^ n + 2 * Y)
+        = q ^ n * q * (q - 1) + 2 * (X - q * Y) := by ring
+    rw [this]
+    apply Even.add _ (even_two_mul _)
+    exact Even.mul_left (hq.sub_odd odd_one) _
+  · simp only [show k' 0 ≠ 0 by omega, iff_false]
+    rw [Int.not_even_iff_odd]
+    obtain ⟨c, hc'⟩ : ∃ c, k' 0 = c + 1 := ⟨k' 0 - 1, by omega⟩
+    have : q ^ (n + 2) + 2 * X - q * (q ^ n * 2 ^ k' 0 + 2 * Y)
+        = q ^ (n + 2) + 2 * (X - q * Y - q * q ^ n * 2 ^ c) := by rw [hc']; ring
+    rw [this]
+    exact hq.pow.add_even (even_two_mul _)
+
+/-- At q = 3: an odd j comes with k 1 = 1 and k' 0 = 1 (the even start at bit b), and then
+  j = 1 mod 4. -/
+theorem junction_mod_four (j : ℤ) (h b : ℕ) (k k' : ℕ → ℕ) (hh : 2 ≤ h) (hb : 2 ≤ b)
+    (hk0 : k 0 = 0) (hk1 : k 1 = 1) (hk : ∀ m, 2 ≤ m → 2 ≤ k m) (hk'0 : k' 0 = 1)
+    (hk' : ∀ m, 1 ≤ m → 2 ≤ k' m)
+    (hc : rho1 3 h k - 3 * rho2 3 h k' = j * (2 ^ b + 3 ^ h)) :
+    (4 : ℤ) ∣ j - 1 := by
+  obtain ⟨n, rfl⟩ : ∃ n, h = n + 2 := ⟨h - 2, by omega⟩
+  obtain ⟨X, hX⟩ : (4 : ℤ) ∣
+      ∑ m ∈ Finset.range (n + 1), (3 : ℤ) ^ (n + 2 - (m + 1 + 1)) * 2 ^ k (m + 1 + 1) := by
+    apply Finset.dvd_sum; intro m _
+    have := hk (m + 1 + 1) (by omega)
+    exact Dvd.dvd.mul_left (by
+      rw [show k (m + 1 + 1) = 2 + (k (m + 1 + 1) - 2) by omega, pow_add]
+      exact Dvd.dvd.mul_right (by norm_num) _) _
+  obtain ⟨Y, hY⟩ : (4 : ℤ) ∣
+      ∑ m ∈ Finset.range n, (3 : ℤ) ^ (n + 2 - 2 - (m + 1)) * 2 ^ k' (m + 1) := by
+    apply Finset.dvd_sum; intro m _
+    have := hk' (m + 1) (by omega)
+    exact Dvd.dvd.mul_left (by
+      rw [show k' (m + 1) = 2 + (k' (m + 1) - 2) by omega, pow_add]
+      exact Dvd.dvd.mul_right (by norm_num) _) _
+  have e1 : rho1 3 (n + 2) k = 3 ^ (n + 2) + 3 ^ (n + 1) * 2 + 4 * X := by
+    rw [rho1, Finset.sum_range_succ', Finset.sum_range_succ', hX, hk0, hk1]; simp; ring
+  have e2 : rho2 3 (n + 2) k' = 3 ^ n * 2 + 4 * Y := by
+    rw [rho2, show n + 2 - 1 = n + 1 by omega, Finset.sum_range_succ', hY, hk'0]; simp; ring
+  rw [e1, e2] at hc
+  obtain ⟨c, rfl⟩ : ∃ c, b = c + 2 := ⟨b - 2, by omega⟩
+  have key : (4 : ℤ) ∣ (j - 1) * 3 ^ (n + 2) := ⟨X - 3 * Y - j * 2 ^ c, by linear_combination -hc⟩
+  have hcop : IsCoprime (4 : ℤ) (3 ^ (n + 2)) := by
+    apply IsCoprime.pow_right; exact ⟨1, -1, by norm_num⟩
+  exact hcop.dvd_of_dvd_mul_right key
 
 end AcceleratedCollatz.Junction
