@@ -5,6 +5,14 @@ first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
 ## After R_108
 
+- Lean: `TJunction`, the junction of a cycle of y -> (q y + A)/2, y/2 (q, A odd) split into two
+  halves, Y_b = q Y + j A: no odd cycle point has T^b(Y) = q Y + A, so j != 1 (`no_merge`,
+  `j_ne_one`); the run identity (q-2) Y_b + A = q((q-2) Y + A) + ((q-2) j - (q-1)) A; the
+  half-shift automaton Y_(b+i) = alpha Y_i + beta A, one step of both points per parity pair
+  (`step_oo`, ...); at q = 3, j = 2 keeps (3, 2) along the first run and gives (3, 1) at its end,
+  which with 2^(r+2) <= 3^r iff r >= 4 forces a first run of at least 4; in the affine group over
+  Q the cycle condition is the twisted conjugacy g1 = H o g2 o H, H(y) = q y + j A
+  (`twisted_conj_iff`).
 - Lean: `TNearRoot`, any odd multiplier q >= 3: a staircase of Order n >= 2 in the 2,q lattice
   has rho < n q^(n-1) <= (q+1)^n - q^n, so a cycle point x* >= 1 needs q^n < 2^L < (q+1)^n;
   for q = 2^a - 1 and L = a n no staircase reaches d (`near_root`, `mersenne_shield`).
