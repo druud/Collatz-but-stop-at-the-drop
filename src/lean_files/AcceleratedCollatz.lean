@@ -89,6 +89,7 @@ import AcceleratedCollatz.TFold
 import AcceleratedCollatz.TGMap
 import AcceleratedCollatz.TGapRatio
 import AcceleratedCollatz.TGapRecord
+import AcceleratedCollatz.TGrid
 import AcceleratedCollatz.TGridOrder
 import AcceleratedCollatz.TGridOrderQ
 import AcceleratedCollatz.TJunction
