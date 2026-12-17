@@ -3,8 +3,13 @@
 The changes to this repository since its first public release, newest
 first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
-## After R_108
+## R_109 (17 December 2026)
 
+- Lean: `TGrid`, the starts a/b with b odd, as the map y -> (3 y + b)/2, y/2 on the numerators
+  of the grid (1/b)Z: shifting a start by i 2^L shifts its value after L steps by i 3^n, scaling
+  by b keeps the odd steps (`iterate_shift`, `iterate_scale`, `odds_scale`); so the start
+  b c - p 2^L reaches b v - p 3^n, and it is not below its start after L steps exactly when
+  b (c - v) <= p (2^L - 3^n) (`grid_value`, `fails_iff`).
 - Lean: `TJunction`, the junction of a cycle of y -> (q y + A)/2, y/2 (q, A odd) split into two
   halves, Y_b = q Y + j A: no odd cycle point has T^b(Y) = q Y + A, so j != 1 (`no_merge`,
   `j_ne_one`); the run identity (q-2) Y_b + A = q((q-2) Y + A) + ((q-2) j - (q-1)) A; the
