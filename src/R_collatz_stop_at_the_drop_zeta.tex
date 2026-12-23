@@ -646,7 +646,7 @@
   \Large The drop zeta function}
 \author{\textbf{Ruud H.G. van Tol}}
 \date{\begin{tikzpicture}\dropturnfig\end{tikzpicture}\\[5ex]
-  \textbf{Draft (22)}\\[8ex]
+  \textbf{Draft (23)}\\[8ex]
   {\small\copyright\ 2026 Ruud H.G. van Tol. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
 }
 
@@ -1238,6 +1238,41 @@ Order $124$ has a number of words of $53$ digits, Order $378$ one of $168$ digit
 (\texttt{boo\_count.py}, exact). So the searches for the DropRatioMax class id~\cite[Ch.~4]{Paper3} never list the words of an
 Order: they stop at a window on the class ids.
 \end{remark}
+
+% C356 (15 Dec 2026): the lifts of the DropRatioMin words; the lemma in Lean since C374
+% (23 Dec 2026): TLift. The computation: zeta/scripts/minword_02.cpp (the DropRatioMin words,
+% C308) and zeta/scripts/lift_01.py on zeta/data/minwords_80.txt.
+\begin{lemma}[Lifts]
+\label{lem:lift}
+Let $w$ be a word of Order $m$ and length $L$ with residue $c < 2^L$ (its class id for $m \ge 2$,
+Remark~\ref{rem:residue}) and $v = T^L(c)$, let
+$e = 2^L - c - 1$, and let $k \ge 1$, $z \ge 0$ and $L' = k + L + z$. If $3^k \mid e$ (the
+\emph{$3$-room}), the start $x = 2^{L'} - 1 - 2^k e/3^k$ has the letters $1^k w$ first and reaches
+$3^{m+k} 2^z - (3^m - v)$ after them; its next $z$ letters are zeros exactly when $2^z \mid 3^m - v$
+(the \emph{$2$-room}). With both rooms, $x$ is the class id of the \emph{lift} $1^k w 0^z$, with
+drop value $3^{m+k} - (3^m - v)/2^z$.
+\end{lemma}
+
+\begin{proof}
+On a run of ones $T(y) + 1 = \frac32 (y + 1)$, and $x + 1 = 2^k (2^{L+z} - e/3^k)$, so the first
+$k$ letters of $x$ are ones and $T^k(x) = 3^k 2^{L+z} - e - 1 = c + (3^k 2^z - 1)\,2^L$, a start of
+the class of $c$ (Lemma~\ref{lem:affine}). It reaches
+$v + (3^k 2^z - 1)\,3^m = 3^{m+k} 2^z - (3^m - v)$ after $w$, and the next $z$ letters are zeros
+exactly when $2^z$ divides that value, that is, $2^z \mid 3^m - v$. Then $x < 2^{L'}$ is the class
+id of $1^k w 0^z$.
+\end{proof}
+
+\begin{computation}
+\label{comp:lift}
+Take $w$ the word of the DropRatioMin class id of Order $m$ and $z = p_2(m + k) - p_2(m) - k$, for
+$m + k \le 80$ (the DropRatioMin words by a depth-first search over the drop words with an exact
+bound on $\rho$, \texttt{minword\_02.cpp}; the lifts by \texttt{lift\_01.py}). All $459$ lifts are drop
+words, and each has the class id of Lemma~\ref{lem:lift} exactly when it has both rooms. $22$ have
+both rooms, and $18$ of them are the word of the DropRatioMin class id of Order $m + k$; the four
+that are not are $(m, k) = (22, 1)$, $(42, 1)$, $(59, 1)$, $(59, 2)$, while $(59, 3)$, $(59, 4)$, $(59, 5)$
+are. The words of DropRatioMin class ids that are lifts have both rooms, apart from three at
+Orders $2$, $3$ and $8$: $(1, 1)$, $(1, 2)$ and $(6, 2)$, without the $3$-room.
+\end{computation}
 
 \subsection*{Drop words, floors and masses}
 
@@ -3004,6 +3039,9 @@ the window, the certificates of the DropRatioMax class ids, Dinkelbach and the m
 paper~3~\cite[Ch.~4, 5, App.~A]{Paper3}. Böhm and Sontacchi's paper, with the cycle point of
 Definition~\ref{def:cycle}, has a Lean formalization of its own~\cite{BohmSontacchiLean}, the first paper
 formalized in the Collatz Conjecture Challenge~\cite{CCChallenge}.
+Lemma~\ref{lem:lift} is in the module \lean{TLift} of the library: \lean{lift\_word} (the letters
+$1^k w$ and the value after them), \lean{lift\_zeros} and \lean{lift\_two\_room} (the $2$-room) and
+\lean{lift\_lt} ($x < 2^{L'}$); Computation~\ref{comp:lift} is a script.
 
 \subsection*{How this was made}
 
