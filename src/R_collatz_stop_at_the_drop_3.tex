@@ -1013,6 +1013,19 @@ $\omega/(2 - \mu)$ (equal as fractions at every upper record Order from $3$ to $
 Table~C lists its jumps up to length $2593$, at the lengths $p_2(n)$ of the upper record
 Orders, each as $W(n) + 1$ ($72\,059$ for $n = 306$).
 
+\subsection*{A start that does not drop at its word}
+% C350 (15 Dec 2026), for q = 3 and the integers only (other multipliers and grids are left
+% out); in Lean since C372 (23 Dec 2026): TLateness.
+
+Let a start $x \ge 1$ with a word of length $L$ end that word at $T^L(x) = x + g$, a gain
+$g = 2^t g'$ with $g' \ge 1$ odd. Then the first $t$ steps of $x + g$ are those of $x$, and
+$T^j(x + g) = T^j(x) + 3^{o_j}\,g/2^j$ for $j \le t$, with $o_j$ the odd steps among them
+(\lean{tStep\_iterate\_add\_pow\_mul}). So $x$ does not fall below itself up to step $L + t$
+(\lean{le\_tStep\_iterate\_of\_gain}): its drop comes at step $L + t + 1$ at the earliest, and
+there exactly when $T^t(x)$ is odd and $T^t(x) + 3^{o_t} g' < 2x$
+(\lean{tStep\_iterate\_gain\_lt\_iff}). For an odd gain this says: one step after the word,
+exactly when $g < x$.
+
 \subsection*{The records}
 
 The ratio $\rho_{\max}(n)/d_{23}(n)$, and its floor $W(n)$, are above their values at every
@@ -1148,6 +1161,18 @@ word has $\rho \ge 3^n - 2^n$, with equality only when its odd steps come first
 $c^\ast < n\,s_0/2$ and $\eta(s_0) \ge 2\,\eta(c^\ast)/n$ for $n \ge 3$ (\lean{window\_seed},
 \lean{window\_seed\_half}, \lean{share\_ratio\_ge}). For Orders $1$ to $378$ the largest
 $c^\ast/s_0$ is $1\,097\,165/347\,477$, at Order $107$ (measured).
+
+% C368, C370 (23 Dec 2026); in Lean since C371: TB119Window. The largest side (by the
+% negative starts) is left out with the map 3x - 1.
+The same seed bounds the class ids that drop by less or to less than $s_0$. With
+$v_0 = T^L(s_0)$ and the drop amount $\delta_0 = s_0 - v_0$, a class id $c$ of Order $n$ with
+$c - T^L(c) \le \delta_0$ has $d_{23}(n)\,c \le 2^L \delta_0 + \rho_{\max}(n)$
+(\lean{window\_gap}), and one with $T^L(c) \le v_0$ has $3^n (c + 1) \le 2^L v_0 + 2^n$, as
+$\rho \ge 3^n - 2^n$ (\lean{window\_value}). For Orders $2$ to $399$ these two windows behind
+$s_0 = a(n + 1)$ hold $98\,624$ odd starts, and one of them has Order $n$: $63$ at Order $34$,
+behind $s_0 = 47$, with drop amount $2$ and drop value $61$ against $1$ and $46$. So at each of
+these Orders the smallest class id also has the smallest drop amount and the smallest drop
+value (measured; the widest window, $65\,387$, at Order $306$).
 
 The number of words grows too fast to list them (A100982 at Order $378$ has $168$ digits), so
 the DropRatioMax class ids come from two exact searches, each seeded with $s_0$, which only sets the first
@@ -2002,7 +2027,7 @@ Chapter~\ref{P2-sec:chain} over to every odd $q$.
 \section{The Lean formalization}
 \label{app:lean}
 % Generation 70: first text. The modules of the Lean names this paper cites, by chapter;
-% every name mapped to its module by grep in generation 70 (82 names, 29 modules); generation 71: Ch. 8 in Lean (5 names, 3 modules); generation 76: the PowDiff files (Ch. 3); generation 84: TChristoffel (Ch. 3); 10 Nov 2026: TA398772 (Ch. 4).
+% every name mapped to its module by grep in generation 70 (82 names, 29 modules); generation 71: Ch. 8 in Lean (5 names, 3 modules); generation 76: the PowDiff files (Ch. 3); generation 84: TChristoffel (Ch. 3); 10 Nov 2026: TA398772 (Ch. 4); 23 Dec 2026: TLateness, TB119Window (Ch. 4).
 
 The Lean names this paper cites are proved in the Lean~4 project \lean{AcceleratedCollatz}
 of papers~1 and~2 (paper~2, Appendix~\ref{P2-app:lean}), without \texttt{sorry}; open
@@ -2024,9 +2049,11 @@ Ch. & lean-file & content \\
   & staircases, the bounds on $\rho$, the $3$-smooth numbers in order and between $3^n$
   and $2^{p_2(n)}$, the width identity, $\rho$ over the power series in $q$ \\
 4 & \lean{TChristoffel}, \lean{TRhin$\{$Bound,Check$\}$}, \lean{TRho$\{$Max,Slack$\}$},
-  \lean{TRhoMax$\{$Bound,Check,Record$\}$}, \lean{TFiniteCheckNext}
+  \lean{TRhoMax$\{$Bound,Check,Record$\}$}, \lean{TFiniteCheckNext}, \lean{TLateness},
+  \lean{TB119Window}
   & the largest $\rho$, the first word as a Christoffel word, its slack, the finite
-  reduction and its records, the Rhin check, the width identity up to Order $64\,497\,106$ given the range check \\
+  reduction and its records, the Rhin check, the width identity up to Order $64\,497\,106$ given the range check,
+  a start that does not drop at its word, the windows of the drop amount and the drop value \\
 4 & \lean{PowDiff$\{$,Far,Rhin,Walk$\}$},
   \lean{PowDiffFar$\{$Bracket,Check,Nodes$\}$},
   \lean{PowDiffFar$\{$Low,Rhin$\}\{$1..4$\}$}
