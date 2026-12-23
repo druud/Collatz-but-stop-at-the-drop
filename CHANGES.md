@@ -3,6 +3,27 @@
 The changes to this repository since its first public release, newest
 first. Version names (R_65a, R_66, ...) are the authors' own labels.
 
+## R_110 (23 December 2026)
+
+- Lean: `TB119Window`, the windows behind the least class id c0 of an Order (gap e0, drop
+  value v0): a start whose gap at its word is at most e0 has d c <= 2^L e0 + rho_max(n), one
+  that does not drop at its word included (`window_gap`); one whose value after its word is at
+  most v0 has 3^n (c + 1) <= 2^L v0 + 2^n (`window_value`).
+- Lean: `TLateness`, a start whose word ends at x + 2^t g' (a gain) does not fall below x up to
+  step L + t (`le_tStep_iterate_of_gain`); for g' odd it drops at step L + t + 1 exactly when
+  T^t(x) is odd and T^t(x) + 3^(o_t) g' < 2x (`tStep_iterate_gain_lt_iff`).
+- Lean: `TLift`, the lift 1^k w 0^z of a word w with start c and 3^k | 2^L - c - 1: the start
+  2^(k+L+z) - 1 - 2^k (2^L - c - 1)/3^k has the letters 1^k w (`lift_word`), the z zeros follow
+  exactly when 2^z divides its value after them (`lift_zeros`, `lift_two_room`), and it lies
+  below 2^(k+L+z) (`lift_lt`).
+- Paper 3 (Draft: R_110), Chapter 4: the windows of the drop amount and the drop value behind
+  the smallest class id s0, with the computation for Orders 2 to 399 (one start of its own
+  Order in all windows: 63 at Order 34); a new subsection "A start that does not drop at its
+  word" (`TLateness`); both in the Lean table.
+- The drop zeta draft, Draft (23): Lemma "Lifts" with its proof (`TLift`) and Computation
+  "Lifts" (the lifts of the DropRatioMin words up to Order 80); its scripts and data in
+  `zeta/` (`minword_02.cpp`, `lift_01.py`, `minwords_80.txt`).
+
 ## R_109 (17 December 2026)
 
 - Lean: `TGrid`, the starts a/b with b odd, as the map y -> (3 y + b)/2, y/2 on the numerators
