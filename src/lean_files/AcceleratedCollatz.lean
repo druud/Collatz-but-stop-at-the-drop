@@ -13,6 +13,7 @@ import AcceleratedCollatz.TActive
 import AcceleratedCollatz.TAdmSet
 import AcceleratedCollatz.TAffine
 import AcceleratedCollatz.TAttrs
+import AcceleratedCollatz.TB119Window
 import AcceleratedCollatz.TBackWalk
 import AcceleratedCollatz.TBinomial
 import AcceleratedCollatz.TBinomialRange
