@@ -97,6 +97,7 @@ import AcceleratedCollatz.TJunction
 import AcceleratedCollatz.TLastRecordsQ
 import AcceleratedCollatz.TLateness
 import AcceleratedCollatz.TLex
+import AcceleratedCollatz.TLift
 import AcceleratedCollatz.TMarkerPoint
 import AcceleratedCollatz.TMarkerPointHigh
 import AcceleratedCollatz.TMarkerTree
